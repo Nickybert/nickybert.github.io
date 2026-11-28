@@ -3,12 +3,10 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 
-import CursorNetwork from './components/CursorNetwork'
 import KofiButton from './components/KofiButton' 
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
-    <CursorNetwork />
     <KofiButton /> 
     <App />
   </StrictMode>,
