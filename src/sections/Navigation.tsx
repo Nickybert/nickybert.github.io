@@ -54,7 +54,7 @@ const Navigation = () => {
             : 'bg-transparent py-5'
         }`}
       >
-        <div className="w-full px-4 sm:px-6 lg:px-[6vw] flex items-center justify-between">
+        <div className="w-full px-5 sm:px-6 lg:px-[6vw] flex items-center justify-between">
           {/* Logo */}
           <button
             onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
@@ -85,7 +85,7 @@ const Navigation = () => {
             {/* Mobile toggle (Hamburger Menu) */}
             <button
               onClick={() => setMobileOpen(!mobileOpen)}
-              className="md:hidden p-1 text-foreground"
+              className="md:hidden p-2 text-foreground"
               aria-label="Toggle menu"
             >
               <Menu size={22} />
