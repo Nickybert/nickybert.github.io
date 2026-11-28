@@ -77,6 +77,13 @@ const Research = () => (
                 <br />Queen Mary University of London
               </span>
             </li>
+            <li className="flex items-start gap-2.5 text-[14px] text-muted-foreground leading-relaxed transition-colors duration-300">
+              <span className="mt-[5px] w-1.5 h-1.5 rounded-full bg-[#e0a35e]/50 shrink-0" />
+              <span>
+                <span className="font-medium text-foreground transition-colors duration-300">POL284 – Comparative Politics</span>
+                <br />Queen Mary University of London
+              </span>
+            </li>
           </ul>
         </div>
 
