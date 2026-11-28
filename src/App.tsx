@@ -9,7 +9,6 @@ import Books from './sections/Books';
 import Conferences from './sections/Conferences';
 import Engagements from './sections/Engagements';
 import Contact from './sections/Contact';
-import Footer from './sections/Footer';
 import Navigation from './sections/Navigation';
 
 function App() {
@@ -73,9 +72,6 @@ function App() {
         <Engagements />
         <Contact />
       </main>
-
-      {/* Footer */}
-      <Footer />
     </div>
   );
 }

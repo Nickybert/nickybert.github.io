@@ -1,4 +1,4 @@
-import { Linkedin, Twitter, Github, GraduationCap, Mail } from 'lucide-react';
+import { Linkedin, Twitter, Github, GraduationCap, Mail, ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../config';
 
 const socialLinks = [
@@ -63,14 +63,15 @@ const Contact = () => (
         </div>
       </div>
 
-      {/* Footer */}
-      <div className="animate-on-scroll delay-2 mt-16 pt-6 border-t border-[#F4F6F8]/08 flex flex-col sm:flex-row items-center justify-between gap-3">
-        <p className="font-mono text-[0.58rem] tracking-[0.1em] uppercase text-[#F4F6F8]/25">
-          © {new Date().getFullYear()} {PERSONAL_INFO.name}. ALL RIGHTS RESERVED.
-        </p>
-        <p className="font-mono text-[0.58rem] tracking-[0.1em] uppercase text-[#F4F6F8]/20">
-          Built with React, CSS and TypeScript and hosted on Netlify
-        </p>
+      {/* Back to top */}
+      <div className="animate-on-scroll delay-2 mt-16 pt-6 border-t border-[#F4F6F8]/08 flex justify-end">
+        <button
+          onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+          className="icon-btn icon-btn-light"
+          aria-label="Back to top"
+        >
+          <ArrowUp size={16} />
+        </button>
       </div>
     </div>
   </section>
