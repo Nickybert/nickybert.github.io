@@ -92,7 +92,7 @@ const Contact = () => (
           © {new Date().getFullYear()} {PERSONAL_INFO.name}. ALL RIGHTS RESERVED.
         </p>
         <p className="font-mono text-[0.58rem] tracking-[0.1em] uppercase text-[#F4F6F8]/20">
-          Built with React, CSS and TypeScript and hosted on GitHub Pages
+          Built with React, CSS and TypeScript and hosted on Netlify
         </p>
         <button
           onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
