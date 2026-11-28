@@ -1,6 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-
-const MAX_PARTICLES = 120;
+import { useEffect, useRef } from 'react';
 
 class Particle {
   x: number;
@@ -38,16 +36,8 @@ class Particle {
 
 const CursorNetwork = () => {
   const canvasRef = useRef<HTMLCanvasElement>(null);
-  // Only run for fine-pointer devices, and respect reduced-motion.
-  const [enabled] = useState(() => {
-    if (typeof window === 'undefined') return false;
-    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    return !coarsePointer && !reducedMotion;
-  });
 
   useEffect(() => {
-    if (!enabled) return;
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext('2d');
@@ -55,36 +45,26 @@ const CursorNetwork = () => {
 
     let animationFrameId: number;
     let particles: Particle[] = [];
-
+    
     const setSize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
-      const width = canvas.clientWidth;
-      const height = canvas.clientHeight;
-      canvas.width = Math.max(1, Math.floor(width * dpr));
-      canvas.height = Math.max(1, Math.floor(height * dpr));
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
     };
     setSize();
+    window.addEventListener('resize', setSize);
 
-    const resizeObserver = new ResizeObserver(() => setSize());
-    resizeObserver.observe(canvas);
-
+    let mouse = { x: -1000, y: -1000 };
     const handleMouseMove = (e: MouseEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      const x = e.clientX - rect.left;
-      const y = e.clientY - rect.top;
-      // Only spawn while the pointer is over the canvas (the hero).
-      if (x < 0 || y < 0 || x > rect.width || y > rect.height) return;
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
       for (let i = 0; i < 2; i++) {
-        if (particles.length < MAX_PARTICLES) {
-          particles.push(new Particle(x, y));
-        }
+        particles.push(new Particle(mouse.x, mouse.y));
       }
     };
     window.addEventListener('mousemove', handleMouseMove);
 
     const animate = () => {
-      ctx.clearRect(0, 0, canvas.clientWidth, canvas.clientHeight);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
 
       for (let i = 0; i < particles.length; i++) {
         particles[i].update();
@@ -97,7 +77,7 @@ const CursorNetwork = () => {
           const dy = particles[i].y - particles[j].y;
           const distance = Math.sqrt(dx * dx + dy * dy);
 
-          if (distance < 70) {
+          if (distance < 70) { 
             const alpha = (1 - distance / 70) * (particles[i].life / particles[i].maxLife);
             ctx.beginPath();
             ctx.moveTo(particles[i].x, particles[i].y);
@@ -116,19 +96,16 @@ const CursorNetwork = () => {
     animate();
 
     return () => {
-      resizeObserver.disconnect();
+      window.removeEventListener('resize', setSize);
       window.removeEventListener('mousemove', handleMouseMove);
       cancelAnimationFrame(animationFrameId);
     };
-  }, [enabled]);
-
-  if (!enabled) return null;
+  }, []);
 
   return (
     <canvas
       ref={canvasRef}
-      className="pointer-events-none absolute inset-0"
-      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[9999]"
     />
   );
 };
