@@ -1,7 +1,7 @@
 import { TILLY_IMAGE } from '../config';
 
 const Quote = () => (
-  <section className="relative w-full bg-[#0B0D10] overflow-hidden z-30 py-[7vh] lg:py-[9vh]">
+  <section className="relative w-full bg-[#0B0D10] overflow-hidden z-30 py-[5vh] lg:py-[6vh]">
     <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#e0a35e]/40 to-transparent" />
 
     <div className="w-full px-4 sm:px-6 lg:px-[6vw]">

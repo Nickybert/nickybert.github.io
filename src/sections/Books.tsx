@@ -50,13 +50,13 @@ const books: BookEntry[] = [
 
 const Books = () => {
   return (
-    <section className="relative w-full section-light py-[6vh] lg:py-[8vh] z-40 transition-colors duration-300">
-      <div className="w-full px-4 sm:px-6 lg:px-[6vw]">
+    <section className="relative w-full section-light py-[4vh] lg:py-[5vh] z-40 transition-colors duration-300">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
         <div className="section-label animate-slide-left">Books</div>
         <h2 className="animate-slide-left text-[clamp(24px,2.6vw,36px)] font-semibold text-foreground mb-8 transition-colors duration-300">
           Book Chapters &amp; Reviews
         </h2>
-        <div className="space-y-4 stagger-children max-w-4xl">
+        <div className="space-y-4 stagger-children max-w-6xl">
           {books.map((book, i) => (
             <a
               key={i}
@@ -76,7 +76,7 @@ const Books = () => {
                       {book.type}
                     </span>
                   </div>
-                  <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">
+                  <p className="text-[14px] text-foreground/80 leading-relaxed mb-2 transition-colors duration-300">
                     {book.before} <em>{book.venue}</em> {book.after}
                   </p>
                 </div>

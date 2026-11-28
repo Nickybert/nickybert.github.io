@@ -66,22 +66,24 @@ const Engagements = () => {
   const [openMobile, setOpenMobile] = useState<Tab | null>('publications');
 
   return (
-    <section id="engagements" className="relative w-full section-light py-[6vh] lg:py-[8vh] z-40 transition-colors duration-300">
-      <div className="w-full px-4 sm:px-6 lg:px-[6vw]">
+    <section id="engagements" className="relative w-full section-light py-[4vh] lg:py-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
+      <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
         <div className="section-label animate-slide-left">Engagements</div>
         <h2 className="animate-slide-left text-[clamp(24px,2.6vw,36px)] font-semibold text-foreground mb-8 transition-colors duration-300">
           Public Engagements
         </h2>
 
-        <div className="max-w-4xl">
+        <div className="max-w-6xl">
           {/* ── Desktop Tabs ────────────────────────────────── */}
           <div className="hidden sm:block">
             {/* Tab bar */}
-            <div className="flex gap-0 border-b border-border mb-6 transition-colors duration-300">
+            <div className="flex gap-0 border-b border-border mb-6 transition-colors duration-300" role="tablist">
               {tabLabels.map(({ key, label }) => (
                 <button
                   key={key}
                   onClick={() => setActiveTab(key)}
+                  role="tab"
+                  aria-selected={activeTab === key}
                   className={`relative px-5 py-2.5 font-mono text-[0.63rem] tracking-[0.12em] uppercase transition-colors duration-300
                     ${activeTab === key ? 'text-[#e0a35e]' : 'text-foreground/45 hover:text-foreground/80'}`}
                 >
@@ -94,7 +96,7 @@ const Engagements = () => {
             </div>
 
             {/* Tab content */}
-            <div className="animate-on-scroll animate-in space-y-3">
+            <div className="animate-on-scroll animate-in space-y-3" role="tabpanel">
               {activeTab === 'publications' &&
                 data.publications.map((pub, i) => (
                   <a
@@ -160,7 +162,7 @@ const Engagements = () => {
                     />
                   </button>
 
-                  <div className={`overflow-hidden transition-all duration-400 ${isOpen ? 'max-h-[600px]' : 'max-h-0'}`}>
+                  <div className={`overflow-hidden transition-all duration-500 ${isOpen ? 'max-h-[1200px]' : 'max-h-0'}`}>
                     <div className="px-4 pb-4 space-y-3 border-t border-border pt-3 transition-colors duration-300">
                       {key === 'publications' &&
                         data.publications.map((pub, i) => (

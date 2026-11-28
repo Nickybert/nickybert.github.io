@@ -9,13 +9,13 @@ const socialLinks = [
 ];
 
 const Contact = () => (
-  <section id="contact" className="relative w-full bg-[#0B0D10] py-[7vh] lg:py-[9vh] z-50 overflow-hidden">
+  <section id="contact" className="relative w-full section-dark py-[5vh] lg:py-[6vh] overflow-hidden scroll-mt-24">
     {/* Background accent */}
     <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#e0a35e]/35 to-transparent" />
     <div className="absolute -bottom-40 -right-40 w-72 h-72 rounded-full bg-[#e0a35e]/5 blur-3xl pointer-events-none" />
 
-    <div className="w-full px-4 sm:px-6 lg:px-[6vw]">
-      <div className="max-w-2xl">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
+      <div className="max-w-6xl">
         {/* Label */}
         <div className="animate-on-scroll mb-4 flex items-center gap-2">
           <span className="font-mono text-[0.6rem] tracking-[0.14em] uppercase text-[#e0a35e]">Contact me</span>

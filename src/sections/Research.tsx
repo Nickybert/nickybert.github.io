@@ -2,8 +2,8 @@ import { FileText, FlaskConical, BookOpen } from 'lucide-react';
 
 // bg-[#F4F6F8] with section-light
 const Research = () => (
-  <section id="research" className="relative w-full section-light py-[6vh] lg:py-[8vh] z-40 transition-colors duration-300">
-    <div className="w-full px-4 sm:px-6 lg:px-[6vw]">
+  <section id="research" className="relative w-full section-light py-[4vh] lg:py-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
+    <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
 
       <div className="section-label animate-slide-left">Research &amp; Teaching</div>
 
@@ -30,7 +30,7 @@ const Research = () => (
       </div>
 
       {/* Cards */}
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 max-w-4xl">
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 max-w-6xl">
 
         {/* Work in Progress */}
         <div className="animate-slide-left card-base">

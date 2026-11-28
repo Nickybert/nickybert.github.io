@@ -1,9 +1,9 @@
 const About = () => {
   return (
-    <section id="about" className="relative w-full min-h-[80vh] section-light overflow-hidden z-20 py-[7vh] lg:py-[9vh] transition-colors duration-300">
-      <div className="w-full h-full px-4 sm:px-6 lg:px-[6vw] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-[4vw]">
+    <section id="about" className="relative w-full min-h-[80vh] section-light overflow-hidden z-20 py-[5vh] lg:py-[6vh] transition-colors duration-300 scroll-mt-24">
+      <div className="w-full max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-[6vw] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-[4vw]">
 
-        <div className="animate-slide-left w-[65vw] sm:w-[48vw] lg:w-[38vw] h-[40vh] lg:h-[65vh] shrink-0 flex items-center justify-center">
+        <div className="animate-slide-left w-[65vw] sm:w-[48vw] lg:w-[40%] h-[40vh] lg:h-[65vh] shrink-0 flex items-center justify-center">
           <img 
             src="/network-globe.jpg.png" 
             alt="Digital Network Concept" 
@@ -11,7 +11,7 @@ const About = () => {
           />
         </div>
         
-        <div className="animate-slide-right w-full lg:w-[52vw] max-w-2xl">
+        <div className="animate-slide-right w-full lg:flex-1 lg:min-w-0 max-w-2xl">
           <div className="section-label">About</div>
           
           <h2 className="text-[clamp(22px,2.2vw,30px)] font-semibold text-foreground transition-colors duration-300 mb-5">
@@ -44,7 +44,7 @@ const About = () => {
               and writing investment memos for seed-stage ventures. 
               I’m a DreamVC LIVC Fellow, a former Venture Partner at Republic, 
               a Pitch Champion at the London Venture Crawl, 
-              and the winner of Queen Mary&rsquo;s 3-Minute Thesis competition at both faculty and university levels.
+              and the winner of Queen Mary’s 3-Minute Thesis competition at both faculty and university levels.
               I am also published in top peer-reviewed journals and edited volumes from Routledge and Palgrave Macmillan, and have a paper under review at <em>Contention</em>.
               I have also presented my research at and convened panels in digital politics at conferences and seminars at the LSE, QMUL, University of Basel, Oxford, AFPP Manchester, and the African Studies Association's Annual Meeting in the US, 
               and have also peer-reviewed for five top-tier academic journals. 

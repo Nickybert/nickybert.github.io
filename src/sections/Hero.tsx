@@ -10,7 +10,7 @@ const socialLinks = [
 
 const Hero = () => (
   <section className="relative w-full min-h-screen bg-background transition-colors duration-300 overflow-hidden z-10">
-    <div className="w-full min-h-screen px-4 sm:px-6 lg:px-[6vw] py-[8vh] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-[5vw]">
+    <div className="w-full max-w-7xl mx-auto min-h-screen px-4 sm:px-6 lg:px-[6vw] py-[8vh] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-[5vw]">
 
       {/* ── Left: Text Content ─────────────────────────────────── */}
       <div className="flex flex-col order-2 lg:order-1 max-w-2xl">

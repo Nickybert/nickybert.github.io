@@ -88,7 +88,7 @@ const Navigation = () => {
               className="md:hidden p-1 text-foreground"
               aria-label="Toggle menu"
             >
-              {mobileOpen ? <X size={22} /> : <Menu size={22} />}
+              <Menu size={22} />
             </button>
           </div>
 
@@ -97,7 +97,7 @@ const Navigation = () => {
 
       {/* Mobile overlay */}
       <div
-        className={`fixed inset-0 z-40 bg-background flex flex-col items-center justify-center
+        className={`fixed inset-0 z-[60] bg-background flex flex-col items-center justify-center
           transition-all duration-500 md:hidden ${
             mobileOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
           }`}
@@ -116,9 +116,8 @@ const Navigation = () => {
             <button
               key={link.label}
               onClick={() => scrollTo(link.href)}
-              className="font-display text-[clamp(28px,8vw,48px)] font-semibold text-foreground hover:text-[#e0a35e] transition-colors"
+              className="font-serif text-[clamp(28px,8vw,48px)] font-semibold text-foreground hover:text-[#e0a35e] transition-colors"
               style={{
-                fontFamily: "'Playfair Display', Georgia, serif",
                 transitionDelay: mobileOpen ? `${i * 0.05}s` : '0s',
               }}
             >
