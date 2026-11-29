@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { Route } from '../lib/router';
 import { formatPostDate, getPost } from '../lib/blog';
 import { renderMarkdown } from '../lib/markdown';
+import ShareButtons from '../components/ShareButtons';
 
 interface BlogPostProps {
   slug: string;
@@ -50,9 +51,13 @@ const BlogPost = ({ slug, navigate }: BlogPostProps) => {
         </h1>
         <div>{renderMarkdown(post.body)}</div>
         <div className="mt-10 pt-6 border-t border-foreground/10">
+          <p className="font-mono text-[0.58rem] tracking-[0.12em] uppercase text-muted-foreground mb-3">
+            Share this post
+          </p>
+          <ShareButtons title={post.title} url={window.location.href} />
           <button
             onClick={() => navigate({ view: 'blog' })}
-            className="inline-flex items-center gap-2 text-muted-foreground hover:text-[#e0a35e] transition-colors"
+            className="inline-flex items-center gap-2 text-muted-foreground hover:text-[#e0a35e] transition-colors mt-6"
           >
             <ArrowLeft size={16} /> All posts
           </button>
