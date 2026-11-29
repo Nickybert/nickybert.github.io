@@ -133,7 +133,9 @@
   .text-balance { text-wrap: balance; }
   .text-accent  { color: var(--clr-red); }
   /* variables for utility classes instead of hardcoded hex */
-  .section-light { background-color: var(--section-light-bg); transition: background-color 0.3s ease; }
+  /* Transparent so the site-wide network background shows through;
+     the page background colour underneath is unchanged. */
+  .section-light { background-color: transparent; transition: background-color 0.3s ease; }
   .section-dark  { background-color: var(--section-dark-bg); }
 
   .section-label {

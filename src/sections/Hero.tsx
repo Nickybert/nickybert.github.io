@@ -9,7 +9,7 @@ const socialLinks = [
 ];
 
 const Hero = () => (
-  <section className="relative w-full min-h-dvh bg-background transition-colors duration-300 overflow-hidden z-10">
+  <section className="relative w-full min-h-dvh bg-transparent transition-colors duration-300 overflow-hidden z-10">
     <div className="w-full max-w-7xl mx-auto min-h-dvh px-4 sm:px-6 lg:px-[6vw] py-10 lg:py-[8vh] flex flex-col lg:flex-row items-center justify-center gap-6 lg:gap-[5vw]">
 
       {/* ── Left: Text Content ─────────────────────────────────── */}
