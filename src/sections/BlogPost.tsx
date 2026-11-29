@@ -33,6 +33,8 @@ const BlogPost = ({ slug, navigate }: BlogPostProps) => {
     );
   }
 
+  const postUrl = `${window.location.origin}/blog/${post.slug}`;
+
   return (
     <section className="relative w-full section-light py-[4vh] lg:py-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
@@ -63,7 +65,7 @@ const BlogPost = ({ slug, navigate }: BlogPostProps) => {
           <p className="font-mono text-[0.58rem] tracking-[0.12em] uppercase text-muted-foreground mb-3">
             Share this post
           </p>
-          <ShareButtons title={post.title} url={window.location.href} />
+          <ShareButtons title={post.title} url={postUrl} />
           <button
             onClick={() => navigate({ view: 'blog' })}
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-[#e0a35e] transition-colors mt-6"

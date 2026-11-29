@@ -26,7 +26,7 @@ const Blog = ({ navigate }: BlogProps) => {
         ) : (
           <div className="space-y-4">
             {blogPosts.map((post) => {
-              const postUrl = `${window.location.origin}/#/blog/${post.slug}`;
+              const postUrl = `${window.location.origin}/blog/${post.slug}`;
               return (
                 <article key={post.slug} className="card-base card-link group">
                   <button
