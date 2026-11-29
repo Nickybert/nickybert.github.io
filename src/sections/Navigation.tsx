@@ -8,7 +8,7 @@ const navLinks = [
   { label: 'About',        href: '#about' },
   { label: 'Research',     href: '#research' },
   { label: 'Publications', href: '#publications' },
-  { label: 'Thought Nuggets', href: '#/blog' },
+  { label: 'Blog',             href: '#/blog' },
   { label: 'Engagements',  href: '#engagements' },
   { label: 'Contact',      href: '#contact' },
 ];
