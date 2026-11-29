@@ -1,6 +1,6 @@
 import ThemeToggle from '../components/ThemeToggle';
 import { useState, useEffect, useCallback } from 'react';
-import { Menu, X } from 'lucide-react';
+import { Menu, X, Download } from 'lucide-react';
 import { PERSONAL_INFO } from '../config';
 import type { Route } from '../lib/router';
 
@@ -108,10 +108,10 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
                       href={link.href}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="nav-link"
+                      className="nav-link inline-flex items-center"
                     >
                       {link.label}
-                      <span className="ml-0.5 text-[0.7em]">↗</span>
+                      <Download size={12} className="ml-1" />
                     </a>
                   );
                 }
@@ -174,11 +174,11 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
                   target="_blank"
                   rel="noopener noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className={linkClass}
+                  className={`${linkClass} inline-flex items-center`}
                   style={linkStyle}
                 >
                   {link.label}
-                  <span className="ml-2 text-[0.6em]">↗</span>
+                  <Download className="ml-3 w-[0.55em] h-[0.55em]" />
                 </a>
               );
             }
