@@ -1,12 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-import { Facebook, Link2, Linkedin, MessageCircle, Twitter } from 'lucide-react';
+import { Check, Facebook, Link2, Linkedin, MessageCircle, Twitter } from 'lucide-react';
 
 interface ShareButtonsProps {
   title: string;
   url: string;
+  compact?: boolean;
 }
 
-const ShareButtons = ({ title, url }: ShareButtonsProps) => {
+const ShareButtons = ({ title, url, compact = false }: ShareButtonsProps) => {
   const [copied, setCopied] = useState(false);
   const timerRef = useRef<number | undefined>(undefined);
 
@@ -64,6 +65,10 @@ const ShareButtons = ({ title, url }: ShareButtonsProps) => {
     }
   };
 
+  const buttonClass = compact
+    ? 'inline-flex items-center justify-center rounded-full border border-foreground/15 p-2 text-muted-foreground hover:text-[#e0a35e] hover:border-[#e0a35e] transition-colors'
+    : 'inline-flex items-center gap-2 rounded-full border border-foreground/15 px-3 py-1.5 text-[13px] text-muted-foreground hover:text-[#e0a35e] hover:border-[#e0a35e] transition-colors';
+
   return (
     <div className="flex flex-wrap items-center gap-2">
       {links.map(({ label, href, Icon }) => (
@@ -73,19 +78,22 @@ const ShareButtons = ({ title, url }: ShareButtonsProps) => {
           target="_blank"
           rel="noopener noreferrer"
           aria-label={`Share on ${label}`}
-          className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-3 py-1.5 text-[13px] text-muted-foreground hover:text-[#e0a35e] hover:border-[#e0a35e] transition-colors"
+          title={compact ? `Share on ${label}` : undefined}
+          className={buttonClass}
         >
           <Icon size={15} />
-          {label}
+          {!compact && label}
         </a>
       ))}
       <button
         type="button"
         onClick={copyLink}
-        className="inline-flex items-center gap-2 rounded-full border border-foreground/15 px-3 py-1.5 text-[13px] text-muted-foreground hover:text-[#e0a35e] hover:border-[#e0a35e] transition-colors"
+        aria-label="Copy link"
+        title={compact ? 'Copy link' : undefined}
+        className={buttonClass}
       >
-        <Link2 size={15} />
-        {copied ? 'Copied!' : 'Copy link'}
+        {copied ? <Check size={15} /> : <Link2 size={15} />}
+        {!compact && (copied ? 'Copied!' : 'Copy link')}
       </button>
     </div>
   );
