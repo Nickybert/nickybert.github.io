@@ -4,6 +4,8 @@ export interface BlogPostMeta {
   date: string;
   summary: string;
   tags: string[];
+  image?: string;
+  image_credit?: string;
 }
 
 export interface BlogPost extends BlogPostMeta {
@@ -62,6 +64,8 @@ function loadPosts(): BlogPost[] {
       date: meta.date,
       summary: meta.summary ?? '',
       tags: parseTags(meta.tags),
+      image: meta.image || undefined,
+      image_credit: meta['image_credit'] || undefined,
       body,
     });
   }
