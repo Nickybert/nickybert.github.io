@@ -36,12 +36,6 @@ const BlogPost = ({ slug, navigate }: BlogPostProps) => {
   return (
     <section className="relative w-full section-light py-[4vh] lg:py-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
-        <button
-          onClick={() => navigate({ view: 'blog' })}
-          className="inline-flex items-center gap-2 text-muted-foreground hover:text-[#e0a35e] transition-colors mb-8"
-        >
-          <ArrowLeft size={16} /> All Thought Nuggets
-        </button>
         <div className="font-mono text-[0.58rem] tracking-[0.12em] uppercase text-[#e0a35e] mb-3">
           {formatPostDate(post.date)}
           {post.tags.length > 0 && ` · ${post.tags.join(' · ')}`}
