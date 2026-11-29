@@ -18,8 +18,8 @@ const Blog = ({ navigate }: BlogProps) => {
           Thought Nuggets
         </h2>
         <p className="text-foreground/80 leading-relaxed mb-8 max-w-2xl">
-          Short notes on digital politics, protest and the diaspora, alongside the longer
-          academic work.
+          My reflections on philosophy, contentious politics, political participation,
+          digital platforms and emerging technologies.
         </p>
         {blogPosts.length === 0 ? (
           <p className="text-muted-foreground">No posts yet — check back soon.</p>
