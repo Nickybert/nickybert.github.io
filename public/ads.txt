@@ -1,0 +1,4 @@
+# ads.txt — https://nicholasanakwue.com/ads.txt
+# This is a personal academic website. It does not sell advertising
+# inventory, and no third party is authorised to sell ads on this domain.
+# Contact: n.anakwue@qmul.ac.uk

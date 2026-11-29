@@ -73,6 +73,7 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
   return (
     <>
       <nav
+        aria-label="Primary"
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
             ? 'bg-background shadow-[0_1px_0_rgba(0,0,0,0.06)] py-3'
@@ -142,7 +143,7 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
           <X size={22} />
         </button>
 
-        <nav className="flex flex-col items-center gap-10">
+        <nav aria-label="Mobile" className="flex flex-col items-center gap-10">
           {navLinks.map((link, i) => (
             <button
               key={link.label}
