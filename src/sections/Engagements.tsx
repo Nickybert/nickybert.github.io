@@ -37,19 +37,19 @@ const data = {
     },
   ],
   awards: [
-    '1st Prize Winner, LISS DTP Winter Poster Competition, LISS DTP Winter Gathering 2024.',
-    'Quarter Finalist, 3 Minute Thesis Award, VitaeUK National 3MT Competition 2024.',
-    '1st Prize Winner, 3 Minute Thesis Award, Queen Mary University of London 2024.',
-    'Pitch Champion, QMUL, London Venture Crawl Competition 2024.',
-    'LISS DTP Studentship and International Doctoral Scholar Award — 2023.',
-  ],
+    { text: '1st Prize Winner, LISS DTP Winter Poster Competition, LISS DTP Winter Gathering 2024.', link: 'https://liss-dtp.ac.uk/liss-dtp-winter-gathering/' },
+    { text: 'Quarter Finalist, 3 Minute Thesis Award, VitaeUK National 3MT Competition 2024.' },
+    { text: '1st Prize Winner, 3 Minute Thesis Award, Queen Mary University of London 2024.', link: 'https://www.qmul.ac.uk/doctoralcollege/about-us/news-and-blogs/items/3mt-faculty-finalists-and-peoples-choice-award-winner.html' },
+    { text: 'Pitch Champion, QMUL, London Venture Crawl Competition 2024.' },
+    { text: 'LISS DTP Studentship and International Doctoral Scholar Award — 2023.' },
+  ] as { text: string; link?: string }[],
   talks: [
     'Podcast on Political Identity and Social Movement. Soro soke Podcast, 21st October, 2024.',
     'Improving student opportunity and engagement in PGR. Presentation at the Westminster Higher Education Forum Policy Conference, 15th April, 2024.',
   ],
   roles: [
-    'Research Assistant, Centre for Governance and Democracy, DPIR, QMUL (July 2025 – Date).',
-    'Member, Advisory Board, Generation Delta Project, University of Leeds, UK (May 2024 – Date).',
+    'Research Assistant, Centre for Governance and Democracy, DPIR, QMUL (July 2025 – July 2026).',
+    'Member, Advisory Board, Generation Delta Project, University of Leeds, UK (May 2024 – Jan 2026).',
     'Postgraduate Research Representation Assistant, Queen Mary Students\' Union (October 2023 – December 2024).',
   ],
 };
@@ -117,12 +117,28 @@ const Engagements = () => {
                 ))}
 
               {activeTab === 'awards' &&
-                data.awards.map((award, i) => (
-                  <div key={i} className="card-base flex items-start gap-3">
-                    <span className="mt-1.5 w-2 h-2 rounded-full bg-[#e0a35e]/60 shrink-0" />
-                    <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">{award}</p>
-                  </div>
-                ))}
+                data.awards.map((award, i) =>
+                  award.link ? (
+                    <a
+                      key={i}
+                      href={award.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="card-base card-link group flex items-start justify-between gap-4"
+                    >
+                      <div className="flex items-start gap-3 flex-1">
+                        <span className="mt-1.5 w-2 h-2 rounded-full bg-[#e0a35e]/60 shrink-0" />
+                        <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">{award.text}</p>
+                      </div>
+                      <ExternalLink size={13} className="shrink-0 mt-1 text-foreground/20 group-hover:text-[#e0a35e] transition-colors duration-300" />
+                    </a>
+                  ) : (
+                    <div key={i} className="card-base flex items-start gap-3">
+                      <span className="mt-1.5 w-2 h-2 rounded-full bg-[#e0a35e]/60 shrink-0" />
+                      <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">{award.text}</p>
+                    </div>
+                  )
+                )}
 
               {activeTab === 'talks' &&
                 data.talks.map((talk, i) => (
@@ -172,7 +188,22 @@ const Engagements = () => {
                             <p className="text-[13px] text-foreground/75 leading-relaxed transition-colors duration-300">{pub.citation}</p>
                           </a>
                         ))}
-                      {key !== 'publications' &&
+                      {key === 'awards' &&
+                        data.awards.map((award, i) =>
+                          award.link ? (
+                            <a key={i} href={award.link} target="_blank" rel="noopener noreferrer"
+                              className="flex items-start gap-2 group">
+                              <ExternalLink size={12} className="mt-0.5 shrink-0 text-[#e0a35e]/60 group-hover:text-[#e0a35e]" />
+                              <p className="text-[13px] text-foreground/75 leading-relaxed transition-colors duration-300">{award.text}</p>
+                            </a>
+                          ) : (
+                            <div key={i} className="flex items-start gap-2">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#e0a35e]/50 shrink-0" />
+                              <p className="text-[13px] text-foreground/75 leading-relaxed transition-colors duration-300">{award.text}</p>
+                            </div>
+                          )
+                        )}
+                      {key !== 'publications' && key !== 'awards' &&
                         (data[key] as string[]).map((item, i) => (
                           <div key={i} className="flex items-start gap-2">
                             <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#e0a35e]/50 shrink-0" />
