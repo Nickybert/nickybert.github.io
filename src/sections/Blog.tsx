@@ -33,35 +33,39 @@ const Blog = ({ navigate }: BlogProps) => {
                     onClick={() => navigate({ view: 'post', slug: post.slug })}
                     className="block w-full text-left"
                   >
-                    {post.image && (
-                      <img
-                        src={post.image}
-                        alt=""
-                        loading="lazy"
-                        className="w-full aspect-[16/9] object-cover rounded-lg mb-4"
-                      />
-                    )}
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="font-mono text-[0.58rem] tracking-[0.12em] uppercase text-[#e0a35e]">
-                        {formatPostDate(post.date)}
-                      </span>
-                      {post.tags.map((tag) => (
-                        <span
-                          key={tag}
-                          className="font-mono text-[0.58rem] tracking-[0.1em] uppercase text-muted-foreground transition-colors duration-300"
-                        >
-                          {tag}
-                        </span>
-                      ))}
+                    <div className="flex flex-col sm:flex-row gap-4 sm:gap-5">
+                      {post.image && (
+                        <img
+                          src={post.image}
+                          alt=""
+                          loading="lazy"
+                          className="w-full sm:w-44 md:w-52 shrink-0 aspect-[16/9] sm:aspect-[4/3] object-cover rounded-lg"
+                        />
+                      )}
+                      <div className="flex-1 min-w-0">
+                        <div className="flex items-center gap-2 mb-2">
+                          <span className="font-mono text-[0.58rem] tracking-[0.12em] uppercase text-[#e0a35e]">
+                            {formatPostDate(post.date)}
+                          </span>
+                          {post.tags.map((tag) => (
+                            <span
+                              key={tag}
+                              className="font-mono text-[0.58rem] tracking-[0.1em] uppercase text-muted-foreground transition-colors duration-300"
+                            >
+                              {tag}
+                            </span>
+                          ))}
+                        </div>
+                        <h3 className="text-[18px] font-semibold text-foreground group-hover:text-[#e0a35e] transition-colors duration-300 mb-1">
+                          {post.title}
+                        </h3>
+                        {post.summary && (
+                          <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">
+                            {post.summary}
+                          </p>
+                        )}
+                      </div>
                     </div>
-                    <h3 className="text-[18px] font-semibold text-foreground group-hover:text-[#e0a35e] transition-colors duration-300 mb-1">
-                      {post.title}
-                    </h3>
-                    {post.summary && (
-                      <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">
-                        {post.summary}
-                      </p>
-                    )}
                   </button>
                   <div className="mt-4 pt-4 border-t border-foreground/10">
                     <ShareButtons compact title={post.title} url={postUrl} />
