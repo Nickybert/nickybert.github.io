@@ -8,6 +8,7 @@ const navLinks = [
   { label: 'About',        href: '#about' },
   { label: 'Research',     href: '#research' },
   { label: 'Publications', href: '#publications' },
+  { label: 'CV',           href: 'https://drive.google.com/file/d/14vxkJUvja2bGCLV_SH-O2jWUqAhuAA6I/view?usp=sharing' },
   { label: 'Blog',             href: '#/blog' },
   { label: 'Engagements',  href: '#engagements' },
   { label: 'Contact',      href: '#contact' },
@@ -35,7 +36,7 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
 
       // Determine the active section
       const sectionIds = navLinks
-        .filter((l) => !l.href.startsWith('#/'))
+        .filter((l) => l.href.startsWith('#') && !l.href.startsWith('#/'))
         .map((l) => l.href.slice(1));
       let current = '';
       for (const id of sectionIds) {
@@ -95,10 +96,25 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
             {/* Desktop links */}
             <div className="hidden md:flex items-center gap-7">
               {navLinks.map((link) => {
+                const isExternal = link.href.startsWith('http');
                 const isBlogLink = link.href === '#/blog';
                 const isActive = isBlogLink
                   ? route.view === 'blog' || route.view === 'post'
                   : activeSection === link.href.slice(1);
+                if (isExternal) {
+                  return (
+                    <a
+                      key={link.label}
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="nav-link"
+                    >
+                      {link.label}
+                      <span className="ml-0.5 text-[0.7em]">↗</span>
+                    </a>
+                  );
+                }
                 return (
                   <button
                     key={link.label}
@@ -144,18 +160,39 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
         </button>
 
         <nav aria-label="Mobile" className="flex flex-col items-center gap-10">
-          {navLinks.map((link, i) => (
-            <button
-              key={link.label}
-              onClick={() => goTo(link.href)}
-              className="font-serif text-[clamp(28px,8vw,48px)] font-semibold text-foreground hover:text-[#e0a35e] transition-colors"
-              style={{
-                transitionDelay: mobileOpen ? `${i * 0.05}s` : '0s',
-              }}
-            >
-              {link.label}
-            </button>
-          ))}
+          {navLinks.map((link, i) => {
+            const linkStyle = {
+              transitionDelay: mobileOpen ? `${i * 0.05}s` : '0s',
+            };
+            const linkClass =
+              'font-serif text-[clamp(28px,8vw,48px)] font-semibold text-foreground hover:text-[#e0a35e] transition-colors';
+            if (link.href.startsWith('http')) {
+              return (
+                <a
+                  key={link.label}
+                  href={link.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className={linkClass}
+                  style={linkStyle}
+                >
+                  {link.label}
+                  <span className="ml-2 text-[0.6em]">↗</span>
+                </a>
+              );
+            }
+            return (
+              <button
+                key={link.label}
+                onClick={() => goTo(link.href)}
+                className={linkClass}
+                style={linkStyle}
+              >
+                {link.label}
+              </button>
+            );
+          })}
         </nav>
 
         <p className="absolute bottom-8 font-mono text-[0.6rem] tracking-[0.14em] uppercase text-muted-foreground">
