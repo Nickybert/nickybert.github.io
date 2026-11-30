@@ -3,7 +3,7 @@ title: The Paradox of Black
 date: 2017-11-03
 summary: On growing up black in post-colonial Nigeria — and why blackness, the colour of uncertainty, is also the colour of freedom.
 tags: philosophy, identity, Africa
-image: /images/blog/the-paradox-of-black-cover.png
+image: /images/blog/the-paradox-of-black.jpg
 ---
 
 ## O Africa, My Africa!
