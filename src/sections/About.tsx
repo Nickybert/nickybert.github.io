@@ -38,6 +38,11 @@ const About = () => {
               in-depth qualitative interviews across five actor strata, and original 5-month fieldwork insights conducted in Nigeria. 
               My theoretical contribution extends connective action theory through the lens of network architecture to a logic of collection (theorised by Gerbaudo, 2024), 
               showing how the structural shapes of digital conversation either concentrate or distribute political agency in social movements.
+              I am also a member of the{' '}
+              <a href="https://grand-statement.org/" target="_blank" rel="noopener noreferrer" className="text-link font-medium">
+                GRAND Consortium
+              </a>
+              , which developed the Guidelines for Reporting About Network Data (GRAND).
             </p>
             <p>
               Before academia, I spent years designing and executing growth strategies for African tech startups in civictech, media and e-commerce, 
