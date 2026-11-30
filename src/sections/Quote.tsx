@@ -17,7 +17,7 @@ const Quote = () => (
         </div>
 
         <div className="flex items-center gap-4 shrink-0">
-          <div className="w-[64px] h-[64px] lg:w-[76px] lg:h-[76px] rounded-full overflow-hidden border-2 border-[#e0a35e]/30 img-zoom reveal-wipe">
+          <div className="w-[64px] h-[64px] lg:w-[76px] lg:h-[76px] rounded-full overflow-hidden border-2 border-[#e0a35e]/30 img-zoom">
             <img src={TILLY_IMAGE} alt="Charles Tilly" className="w-full h-full object-cover grayscale" />
           </div>
           <div>

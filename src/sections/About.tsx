@@ -4,13 +4,11 @@ const About = () => {
       <div className="w-full max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-[6vw] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-[4vw]">
 
         <div className="animate-slide-left w-[65vw] sm:w-[48vw] lg:w-[40%] h-[40vh] lg:h-[65vh] shrink-0 flex items-center justify-center">
-          <div className="reveal-wipe w-full h-full flex items-center justify-center">
-            <img 
-              src="/network-globe.jpg.png" 
-              alt="Digital Network Concept" 
-              className="w-full h-full object-contain rounded-2xl drop-shadow-2xl scale-[1.15] transition-transform duration-700 hover:scale-[1.18]"
-            />
-          </div>
+          <img 
+            src="/network-globe.jpg.png" 
+            alt="Digital Network Concept" 
+            className="w-full h-full object-contain rounded-2xl drop-shadow-2xl scale-[1.15] transition-transform duration-700 hover:scale-[1.18]"
+          />
         </div>
         
         <div className="animate-slide-right w-full lg:flex-1 lg:min-w-0 max-w-2xl">

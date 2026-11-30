@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Azeret+Mono:wght@400;500;600;700&family=Barlow:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -30,8 +30,8 @@
     --clr-red: #e0a35e;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
-    /* Type pairing: Azeret Mono carries display/headings, Barlow the running text */
-    --font-display: 'Azeret Mono', monospace;
+    /* One face throughout: Barlow for headings and body alike */
+    --font-display: 'Barlow', sans-serif;
     --font-body: 'Barlow', sans-serif;
 
     /* variables for specific elements that had hardcoded hex colors */
@@ -100,7 +100,6 @@
     font-family: var(--font-display);
     font-weight: 500; /* Lowered this weight to 500 to match the reference aesthetic */
     text-transform: capitalize;
-    letter-spacing: -0.06em;
     /* Transition for heading text color */
     transition: color 0.3s var(--ease-out-expo);
   }
@@ -136,8 +135,6 @@
 @layer utilities {
   .text-balance { text-wrap: balance; }
   .text-accent  { color: var(--clr-red); }
-  /* Display face (Azeret Mono) carries -0.06em tracking */
-  .font-serif { letter-spacing: -0.06em; }
   /* variables for utility classes instead of hardcoded hex */
   /* Transparent so the site-wide network background shows through;
      the page background colour underneath is unchanged. */
@@ -156,24 +153,6 @@
     gap: 0.6rem;
     margin-bottom: 0.75rem;
   }
-    .section-label::after {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--clr-red);
-    opacity: 0.45;
-    /* Hairline draw: the rule draws itself in (scaleX) once its section arrives */
-    transform: scaleX(0);
-    transform-origin: left;
-    transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
-  }
-  /* Fires when the label itself is observed, or when it sits inside an
-     observed (already revealed) container — e.g. About's label. */
-  .section-label.animate-in::after,
-  .animate-in .section-label::after {
-    transform: scaleX(1);
-  }
 }
 
 /* Scrollbar */
@@ -187,63 +166,14 @@
 ::selection { background-color: var(--selection-bg); color: var(--selection-text); }
 
 /* ── Scroll Animations ───────────────────────────────────
-   No universal fade-up: each reveal means something for its element.
-   Text fades (opacity only, no rise); images wipe in with a clip-path;
-   section rules draw themselves as a hairline. Motion: 0.3s-scale timing
-   with cubic-bezier(0.22, 1, 0.36, 1) for emphasis. */
-.animate-on-scroll {
-  opacity: 0;
-  transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.animate-on-scroll.animate-in { opacity: 1; }
-.animate-on-scroll.delay-1 { transition-delay: 0.1s; }
-.animate-on-scroll.delay-2 { transition-delay: 0.2s; }
-.animate-on-scroll.delay-3 { transition-delay: 0.3s; }
-
-/* Clip-path wipe for images: reveals left to right.
-   Fires when the element itself is observed, or when it sits inside an
-   already-revealed container (e.g. the Quote portrait). Elements that also
-   carry an observed class are neutralised below so only the wipe runs. */
-.reveal-wipe {
-  clip-path: inset(0 100% 0 0);
-  transition: clip-path 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.reveal-wipe.animate-in,
-.animate-in .reveal-wipe { clip-path: inset(0 0 0 0); }
-.animate-on-scroll.reveal-wipe,
-.animate-slide-left.reveal-wipe {
-  opacity: 1;
-  transform: none;
-}
-
-.animate-slide-left {
-  opacity: 0; transform: translateX(-36px);
-  transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1);
-}
-.animate-slide-left.animate-in { opacity: 1; transform: translateX(0); }
-
-.animate-slide-right {
-  opacity: 0; transform: translateX(36px);
-  transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1);
-}
-.animate-slide-right.animate-in { opacity: 1; transform: translateX(0); }
-
-.animate-scale {
-  opacity: 0; transform: scale(0.96);
-  transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1);
-}
-.animate-scale.animate-in { opacity: 1; transform: scale(1); }
-
-.stagger-children > * {
-  opacity: 0;
-  transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
-}
-.stagger-children.animate-in > *:nth-child(1) { transition-delay: 0s;     opacity: 1; }
-.stagger-children.animate-in > *:nth-child(2) { transition-delay: 0.08s;  opacity: 1; }
-.stagger-children.animate-in > *:nth-child(3) { transition-delay: 0.16s;  opacity: 1; }
-.stagger-children.animate-in > *:nth-child(4) { transition-delay: 0.24s;  opacity: 1; }
-.stagger-children.animate-in > *:nth-child(5) { transition-delay: 0.32s;  opacity: 1; }
-.stagger-children.animate-in > *:nth-child(6) { transition-delay: 0.40s;  opacity: 1; }
+   No scroll reveals: everything is visible as soon as it renders.
+   The animation classes are kept as no-ops so the existing markup
+   (and the observer in App.tsx) keeps working unchanged. */
+.animate-on-scroll,
+.animate-slide-left,
+.animate-slide-right,
+.animate-scale { opacity: 1; transform: none; transition: none; }
+.stagger-children > * { opacity: 1; transition: none; }
 
 /* ── Hero ─────────────────────────────────────────────── */
 @keyframes heroTypewriter {
@@ -332,7 +262,7 @@
 }
 .card-base:hover {
   box-shadow: 0 4px 10px rgba(0,0,0,0.06), 0 14px 32px rgba(0,0,0,0.09);
-  transform: rotate(-0.5deg) translateY(-1px);
+  transform: translateY(-2px);
 }
 .card-base:hover::before { transform: scaleY(1); }
 
@@ -351,7 +281,7 @@
   background: var(--clr-red);
   border-color: var(--clr-red);
   color: #fff;
-  transform: rotate(-0.5deg) translateY(-1px);
+  transform: translateY(-2px);
 }
 
 .icon-btn-light {
@@ -397,19 +327,15 @@
   .animate-slide-left,
   .animate-slide-right,
   .animate-scale,
-  .stagger-children > *,
-  .reveal-wipe {
+  .stagger-children > * {
     opacity: 1 !important;
     transform: none !important;
-    clip-path: none !important;
     transition: none !important;
   }
-  .section-label::after { transform: scaleX(1) !important; }
 }
 
 .nav-logo {
   font-family: var(--font-display);
   font-size: 1.1rem;
   font-weight: 400;
-  letter-spacing: -0.06em;
 }
