@@ -22,7 +22,7 @@ export const HERO_REEL: HeroReelSlide[] = [
   {
     src: "./images/hero-reel-endsars.jpg",
     alt: "Nicholas Anakwue presenting “Reimagining Political Identity: #EndSARS and its impact on the WUNC framework” at the Digital Politics and Social Movements Workshop, University of York",
-    caption: "Presenting “Reimagining Political Identity: #EndSARS and its impact on the WUNC framework” — Digital Politics and Social Movements Workshop, University of York, UK, February 2024",
+    caption: "Presenting “Reimagining Political Identity: #EndSARS and its impact on the WUNC framework” — Digital Politics and Social Movements Workshop, University of York, UK, July 2024",
     position: "85% 50%",
   },
   {
