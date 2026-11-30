@@ -39,8 +39,8 @@ export const HERO_REEL: HeroReelSlide[] = [
   },
   {
     src: "./images/hero-reel-policy-connect.jpg",
-    alt: "Nicholas Anakwue at Portcullis House, Westminster",
-    caption: "Portcullis House, Westminster, UK",
+    alt: "Nicholas Anakwue at Portcullis House, Westminster, July 2026",
+    caption: "Portcullis House, Westminster, UK — July 2026",
     position: "50% 35%",
   },
 ];
