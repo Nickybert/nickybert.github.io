@@ -1,5 +1,6 @@
 import { Linkedin, Twitter, Github, GraduationCap } from 'lucide-react';
-import { HERO_IMAGE, PERSONAL_INFO, SOCIAL_LINKS } from '../config';
+import { PERSONAL_INFO, SOCIAL_LINKS } from '../config';
+import HeroCarousel from '../components/HeroCarousel';
 
 const socialLinks = [
   { icon: Linkedin,      href: SOCIAL_LINKS.linkedin, label: 'LinkedIn' },
@@ -59,18 +60,9 @@ const Hero = () => (
         </div>
       </div>
 
-      {/* ── Right: portrait ─────────────────────────────────── */}
-      <div className="w-full max-w-[240px] sm:max-w-[360px] lg:max-w-none lg:w-[36vw] lg:h-[76vh] order-1 lg:order-2">
-        <div className="hero-portrait relative w-full aspect-square lg:aspect-auto lg:h-full rounded-xl overflow-hidden img-zoom"
-          style={{ boxShadow: '0 24px 60px rgba(0,0,0,0.12)' }}>
-          <img
-            src={HERO_IMAGE}
-            alt={PERSONAL_INFO.name}
-            className="w-full h-full object-cover"
-          />
-          {/* Subtle red corner accent for my cards */}
-          <span className="absolute bottom-0 right-0 w-16 h-16 bg-[#e0a35e]/10 pointer-events-none" />
-        </div>
+      {/* ── Right: photo reel ─────────────────────────────────── */}
+      <div className="w-full max-w-[240px] sm:max-w-[360px] lg:max-w-none lg:w-[36vw] lg:h-[76vh] order-1 lg:order-2 flex flex-col">
+        <HeroCarousel />
       </div>
 
     </div>
