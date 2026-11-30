@@ -8,7 +8,7 @@ const navLinks = [
   { label: 'About',        href: '#about' },
   { label: 'Research',     href: '#research' },
   { label: 'Publications', href: '#publications' },
-  { label: 'CV',           href: 'https://drive.google.com/file/d/14vxkJUvja2bGCLV_SH-O2jWUqAhuAA6I/view?usp=sharing' },
+  { label: 'CV',           href: 'https://nicholasanakwue.com/Nicholas-Anakwue-Academic-CV.pdf' },
   { label: 'Blog',             href: '#/blog' },
   { label: 'Engagements',  href: '#engagements' },
   { label: 'Contact',      href: '#contact' },
