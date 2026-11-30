@@ -8,7 +8,7 @@ const navLinks = [
   { label: 'About',        href: '#about' },
   { label: 'Research',     href: '#research' },
   { label: 'Publications', href: '#publications' },
-  { label: 'CV',           href: 'https://nicholasanakwue.com/Nicholas-Anakwue-Academic-CV.pdf' },
+  { label: 'CV',           href: '/Nicholas-Anakwue-Academic-CV.pdf' },
   { label: 'Blog',             href: '#/blog' },
   { label: 'Engagements',  href: '#engagements' },
   { label: 'Contact',      href: '#contact' },
@@ -96,7 +96,7 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
             {/* Desktop links */}
             <div className="hidden md:flex items-center gap-7">
               {navLinks.map((link) => {
-                const isExternal = link.href.startsWith('http');
+                const isExternal = link.href.startsWith('http') || link.href.endsWith('.pdf');
                 const isBlogLink = link.href === '#/blog';
                 const isActive = isBlogLink
                   ? route.view === 'blog' || route.view === 'post'
@@ -166,7 +166,7 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
             };
             const linkClass =
               'font-serif text-[clamp(28px,8vw,48px)] font-semibold text-foreground hover:text-[#e0a35e] transition-colors';
-            if (link.href.startsWith('http')) {
+            if (link.href.startsWith('http') || link.href.endsWith('.pdf')) {
               return (
                 <a
                   key={link.label}
