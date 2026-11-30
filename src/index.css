@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -29,6 +29,10 @@
     --radius: 0.625rem;
     --clr-red: #e0a35e;
     --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+    /* One face throughout: Barlow for headings and body alike */
+    --font-display: 'Barlow', sans-serif;
+    --font-body: 'Barlow', sans-serif;
 
     /* variables for specific elements that had hardcoded hex colors */
     --scrollbar-track: #F4F6F8;
@@ -85,7 +89,7 @@
   html { scroll-behavior: smooth; }
   body {
     @apply bg-background text-foreground antialiased;
-    font-family: 'Inter', system-ui, sans-serif;
+    font-family: var(--font-body);
     font-size: 16px;
     line-height: 1.65;
     /* smooth transitions to body and common elements */
@@ -93,10 +97,9 @@
   }
   h1, h2, h3, h4, h5, h6 {
    
-    font-family: 'Newsreader', serif;
+    font-family: var(--font-display);
     font-weight: 500; /* Lowered this weight to 500 to match the reference aesthetic */
     text-transform: capitalize;
-    letter-spacing: -0.01em;
     /* Transition for heading text color */
     transition: color 0.3s var(--ease-out-expo);
   }
@@ -139,8 +142,8 @@
   .section-dark  { background-color: var(--section-dark-bg); }
 
   .section-label {
-    /* Updated font to Inter */
-    font-family: 'Inter', sans-serif;
+    /* Barlow for the small uppercase section labels */
+    font-family: var(--font-body);
     font-size: 0.6875rem; 
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -149,14 +152,6 @@
     align-items: center;
     gap: 0.6rem;
     margin-bottom: 0.75rem;
-  }
-    .section-label::after {
-    content: '';
-    display: block;
-    width: 2rem;
-    height: 1px;
-    background: var(--clr-red);
-    opacity: 0.45;
   }
 }
 
@@ -170,46 +165,15 @@
 /* variables for selection colors */
 ::selection { background-color: var(--selection-bg); color: var(--selection-text); }
 
-/* ── Scroll Animations ─────────────────────────────────── */
-.animate-on-scroll {
-  opacity: 0;
-  transform: translateY(22px);
-  transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1);
-}
-
-.animate-on-scroll.animate-in { opacity: 1; transform: translateY(0); }
-.animate-on-scroll.delay-1 { transition-delay: 0.1s; }
-.animate-on-scroll.delay-2 { transition-delay: 0.2s; }
-.animate-on-scroll.delay-3 { transition-delay: 0.3s; }
-
-.animate-slide-left {
-  opacity: 0; transform: translateX(-36px);
-  transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1);
-}
-.animate-slide-left.animate-in { opacity: 1; transform: translateX(0); }
-
-.animate-slide-right {
-  opacity: 0; transform: translateX(36px);
-  transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1);
-}
-.animate-slide-right.animate-in { opacity: 1; transform: translateX(0); }
-
-.animate-scale {
-  opacity: 0; transform: scale(0.96);
-  transition: opacity 0.72s cubic-bezier(0.16,1,0.3,1), transform 0.72s cubic-bezier(0.16,1,0.3,1);
-}
-.animate-scale.animate-in { opacity: 1; transform: scale(1); }
-
-.stagger-children > * {
-  opacity: 0; transform: translateY(16px);
-  transition: opacity 0.6s cubic-bezier(0.16,1,0.3,1), transform 0.6s cubic-bezier(0.16,1,0.3,1);
-}
-.stagger-children.animate-in > *:nth-child(1) { transition-delay: 0s;     opacity: 1; transform: translateY(0); }
-.stagger-children.animate-in > *:nth-child(2) { transition-delay: 0.08s;  opacity: 1; transform: translateY(0); }
-.stagger-children.animate-in > *:nth-child(3) { transition-delay: 0.16s;  opacity: 1; transform: translateY(0); }
-.stagger-children.animate-in > *:nth-child(4) { transition-delay: 0.24s;  opacity: 1; transform: translateY(0); }
-.stagger-children.animate-in > *:nth-child(5) { transition-delay: 0.32s;  opacity: 1; transform: translateY(0); }
-.stagger-children.animate-in > *:nth-child(6) { transition-delay: 0.40s;  opacity: 1; transform: translateY(0); }
+/* ── Scroll Animations ───────────────────────────────────
+   No scroll reveals: everything is visible as soon as it renders.
+   The animation classes are kept as no-ops so the existing markup
+   (and the observer in App.tsx) keeps working unchanged. */
+.animate-on-scroll,
+.animate-slide-left,
+.animate-slide-right,
+.animate-scale { opacity: 1; transform: none; transition: none; }
+.stagger-children > * { opacity: 1; transition: none; }
 
 /* ── Hero ─────────────────────────────────────────────── */
 @keyframes heroTypewriter {
@@ -249,7 +213,7 @@
 /* ── Nav links ─────────────────────────────────────────── */
 .nav-link {
   position: relative;
-  font-family: 'Inter', sans-serif;
+  font-family: var(--font-body);
   font-size: 0.7rem; /* Reduced to match the logo size */
   letter-spacing: 0.13em; /* Added wide tracking */
   text-transform: uppercase; /* Changed from capitalize to uppercase */
@@ -357,9 +321,21 @@
 .img-zoom img { transition: transform 0.6s cubic-bezier(0.16,1,0.3,1); }
 .img-zoom:hover img { transform: scale(1.04); }
 
+/* ── Reduced motion: show everything at rest ───────────── */
+@media (prefers-reduced-motion: reduce) {
+  .animate-on-scroll,
+  .animate-slide-left,
+  .animate-slide-right,
+  .animate-scale,
+  .stagger-children > * {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
 .nav-logo {
-  font-family: 'Newsreader', serif;
+  font-family: var(--font-display);
   font-size: 1.1rem;
   font-weight: 400;
-  font-optical-sizing: auto; 
 }

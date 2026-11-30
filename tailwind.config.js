@@ -51,8 +51,10 @@ module.exports = {
       },
 
       fontFamily: {
-        sans: ['"Inter"', 'sans-serif'],
-        serif: ['"Newsreader"', 'serif'],
+        sans: ['"Barlow"', 'sans-serif'],
+        /* One face throughout: Barlow for the display, serif and mono slots too. */
+        serif: ['"Barlow"', 'sans-serif'],
+        mono: ['"Barlow"', 'sans-serif'],
       },
             
       borderRadius: {

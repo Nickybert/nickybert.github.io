@@ -16,7 +16,7 @@ const Research = () => (
       <div className="animate-on-scroll mb-8">
         {/* bg-white with bg-card, text-[#0B0D10] with text-foreground, and border-[#0B0D10]/10 with border-border */}
         <a
-          href="https://drive.google.com/file/d/14vxkJUvja2bGCLV_SH-O2jWUqAhuAA6I/view?usp=sharing"
+          href="/Nicholas-Anakwue-Academic-CV.pdf"
           target="_blank"
           rel="noopener noreferrer"
           className="inline-flex items-center gap-2.5 bg-card rounded-lg px-4 py-2.5 text-sm font-medium text-foreground border border-border hover:border-[#e0a35e] hover:text-[#e0a35e] transition-all duration-300 group"
