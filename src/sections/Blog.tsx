@@ -18,8 +18,8 @@ const Blog = ({ navigate }: BlogProps) => {
           Thought Nuggets
         </h2>
         <p className="text-foreground/80 leading-relaxed mb-8 max-w-2xl">
-          My reflections on philosophy, contentious politics, political participation,
-          digital platforms and emerging technologies.
+          My philosophical and academic reflections on contentious politics, political
+          participation, digital platforms, emerging technologies and Africa.
         </p>
         {blogPosts.length === 0 ? (
           <p className="text-muted-foreground">No posts yet — check back soon.</p>
