@@ -7,8 +7,6 @@ image: /images/blog/the-paradox-of-black.jpg
 image_credit: Laker from Pexels
 ---
 
-*Written in 2017 and presented here as written, with factual slips corrected.*
-
 ## O Africa, My Africa!
 
 Growing up, in a world of color and beauty, we quickly learn the ordering and preference of one color over another; and more importantly, that at one end of the spectrum was white, with its opposite of black. When Black was employed as an adjective, it easily drew associations with all that was filthy, hopeless, ugly, evil, just as simply as white represented purity, clarity, hope and light.
