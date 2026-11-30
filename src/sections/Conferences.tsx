@@ -45,7 +45,7 @@ const conferences = [
   },
   {
     before: 'Anakwue, N. (June, 2025). "Tweets and the Streets: Mobilising Collective Political Identities in #EndSARS and #ThisFlag",',
-    venue:  'Alternate Futures and Political Protest (AFPP) Conference,',
+    venue:  'Alternative Futures and Popular Protest (AFPP) Conference,',
     after:  'University of Manchester, UK.',
     year: '2025',
     location: 'Manchester, UK',

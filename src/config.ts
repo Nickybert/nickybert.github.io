@@ -43,6 +43,12 @@ export const HERO_REEL: HeroReelSlide[] = [
     caption: "Portcullis House, Westminster, UK — July 2026",
     position: "50% 35%",
   },
+  {
+    src: "./images/hero-reel-qmsu.jpg",
+    alt: "Nicholas Anakwue presenting findings from the Postgraduate Consultation Group to QMSU and the Doctoral College",
+    caption: "Presenting findings from PG consultation groups to QMSU and Doctoral College — July 2024",
+    position: "90% 50%",
+  },
 ];
 
 // ABOUT SECTION IMAGE (Updated image)
