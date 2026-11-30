@@ -243,7 +243,7 @@ export function renderMarkdown(md: string): ReactNode[] {
       nodes.push(
         <blockquote
           key={key}
-          className="border-l-2 border-[#e0a35e] pl-4 my-4 italic text-muted-foreground leading-relaxed"
+          className="border-l-4 border-[#e0a35e] pl-4 sm:pl-5 my-8 text-[20px] sm:text-[22px] leading-snug font-semibold text-foreground"
         >
           {buf.map((b, bi) => (
             <p key={bi} className="mb-2 last:mb-0">
