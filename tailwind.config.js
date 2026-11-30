@@ -51,8 +51,12 @@ module.exports = {
       },
 
       fontFamily: {
-        sans: ['"Inter"', 'sans-serif'],
-        serif: ['"Newsreader"', 'serif'],
+        sans: ['"Barlow"', 'sans-serif'],
+        /* Display face: Azeret Mono (Newsreader retired with the Inter swap).
+           The mono slot also takes Azeret Mono — the small uppercase labels
+           already render monospaced, now in the pairing's own mono face. */
+        serif: ['"Azeret Mono"', 'monospace'],
+        mono: ['"Azeret Mono"', 'monospace'],
       },
             
       borderRadius: {

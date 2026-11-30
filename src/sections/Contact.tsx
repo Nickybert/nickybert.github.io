@@ -65,7 +65,7 @@ const Contact = () => (
       </div>
 
         {/* Megaphone illustration */}
-        <figure className="animate-on-scroll delay-1 w-56 sm:w-72 lg:w-[380px] mx-auto lg:mx-0 shrink-0">
+        <figure className="animate-on-scroll delay-1 reveal-wipe w-56 sm:w-72 lg:w-[380px] mx-auto lg:mx-0 shrink-0">
           <img
             src="/images/megaphone-man.png"
             alt="3D illustration of a man speaking into a megaphone"
