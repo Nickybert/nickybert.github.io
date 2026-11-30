@@ -1,0 +1,11 @@
+/* TEAM */
+  Owner & Author: Nicholas Anakwue
+  Role: PhD Researcher in Digital Politics, Queen Mary University of London
+  Location: London, United Kingdom
+  Contact: n.anakwue@qmul.ac.uk
+  Site: https://nicholasanakwue.com
+
+/* SITE */
+  Last update: 2026-11-29
+  Built with: React, Vite, TypeScript, Tailwind CSS
+  Hosting: Netlify
