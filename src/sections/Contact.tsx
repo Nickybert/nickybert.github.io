@@ -65,25 +65,27 @@ const Contact = () => (
       </div>
 
         {/* Megaphone illustration */}
-        <figure className="animate-on-scroll delay-1 reveal-wipe w-56 sm:w-72 lg:w-[380px] mx-auto lg:mx-0 shrink-0">
-          <img
-            src="/images/megaphone-man.png"
-            alt="3D illustration of a man speaking into a megaphone"
-            className="w-full h-auto"
-            loading="lazy"
-          />
-          <figcaption className="mt-2 text-center text-[11px] text-[#F4F6F8]/35">
-            Illustration by{' '}
-            <a
-              href="https://www.vecteezy.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-[#e0a35e] transition-colors"
-            >
-              Vecteezy
-            </a>
-          </figcaption>
-        </figure>
+        <div className="animate-on-scroll delay-1 w-56 sm:w-72 lg:w-[380px] mx-auto lg:mx-0 shrink-0">
+          <figure className="reveal-wipe w-full">
+            <img
+              src="/images/megaphone-man.png"
+              alt="3D illustration of a man speaking into a megaphone"
+              className="w-full h-auto"
+              loading="lazy"
+            />
+            <figcaption className="mt-2 text-center text-[11px] text-[#F4F6F8]/35">
+              Illustration by{' '}
+              <a
+                href="https://www.vecteezy.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="underline hover:text-[#e0a35e] transition-colors"
+              >
+                Vecteezy
+              </a>
+            </figcaption>
+          </figure>
+        </div>
       </div>
 
       {/* Footer */}
