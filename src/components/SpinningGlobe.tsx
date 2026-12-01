@@ -96,7 +96,10 @@ type GlobeInstance = {
     pov: { lat: number; lng: number; altitude: number },
     transitionMs: number,
   ) => void;
-  controls: () => GlobeControls;
+  // NB: in globe.gl 2.45.0 this comes back undefined if called before
+  // the library's own setup has run, so callers must not assume it
+  // exists immediately after construction.
+  controls: () => GlobeControls | undefined;
   _destructor: () => void;
 };
 
@@ -255,11 +258,24 @@ const SpinningGlobe = () => {
         // Africa-centred: Lagos near the middle, London up top, Harare below.
         globe.pointOfView({ lat: 8, lng: 12, altitude: 1.85 }, 0);
 
-        const controls = globe.controls();
-        controls.autoRotate = !reducedMotion;
-        controls.autoRotateSpeed = 0.55;
-        controls.enableZoom = false;
-        controls.enablePan = false;
+        // globe.controls() is undefined until the library's own setup
+        // has run, so keep trying on animation frames instead of
+        // assuming it exists straight after construction.
+        setStatus('waiting-controls');
+        const configureControls = () => {
+          if (cancelled) return;
+          const controls = globe.controls();
+          if (!controls) {
+            requestAnimationFrame(configureControls);
+            return;
+          }
+          controls.autoRotate = !reducedMotion;
+          controls.autoRotateSpeed = 0.55;
+          controls.enableZoom = false;
+          controls.enablePan = false;
+          setStatus('controls-ready');
+        };
+        configureControls();
 
         // Country outlines. If the fetch fails, the globe still spins as
         // a plain sphere with the gold arcs — no fallback image needed.
