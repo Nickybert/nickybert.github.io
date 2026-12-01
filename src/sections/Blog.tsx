@@ -1,6 +1,5 @@
 import type { Route } from '../lib/router';
 import { blogPosts, formatPostDate } from '../lib/blog';
-import KofiButton from '../components/KofiButton';
 import ShareButtons from '../components/ShareButtons';
 
 interface BlogProps {
@@ -76,9 +75,6 @@ const Blog = ({ navigate }: BlogProps) => {
             })}
           </div>
         )}
-        <div className="mt-10 flex justify-center">
-          <KofiButton />
-        </div>
       </div>
     </section>
   );
