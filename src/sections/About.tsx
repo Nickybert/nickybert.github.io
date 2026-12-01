@@ -51,8 +51,15 @@ const About = () => {
             <p>
               Before academia, I spent years designing and executing growth strategies for African tech startups in civictech, media and e-commerce, 
               and writing investment memos for seed-stage ventures. 
-              I’m a DreamVC LIVC Fellow, a former Venture Partner at Republic, 
-              a Pitch Champion at the London Venture Crawl, 
+              I’m a{' '}
+              <a href="https://certificate.givemycertificate.com/c/c88deefd-7c93-4add-a70c-d21eeb42467c" target="_blank" rel="noopener noreferrer" className="text-link font-medium">
+                DreamVC LIVC Fellow
+              </a>
+              , a former{' '}
+              <a href="https://airtable.com/appdgiHQWsqPttvCM/shruAouRkTsDEOR04/tblBVu5LGHvOow6Fe/viw8QtrhkemWqOO1z/rec2D3hzyL0YUFch8" target="_blank" rel="noopener noreferrer" className="text-link font-medium">
+                Venture Partner at Republic
+              </a>
+              , a Pitch Champion at the London Venture Crawl, 
               and the winner of Queen Mary’s 3-Minute Thesis competition at both faculty and university levels.
               I am published in peer-reviewed journals and edited volumes from Routledge and Palgrave Macmillan, and have a paper under review at <em>Contention</em>.
               I have also presented my research at and convened panels in digital politics at conferences and seminars at the LSE, QMUL, University of Basel, Oxford, AFPP Manchester, and the African Studies Association's Annual Meeting in the US, 
