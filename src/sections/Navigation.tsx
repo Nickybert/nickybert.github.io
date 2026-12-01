@@ -78,7 +78,11 @@ const Navigation = ({ route, navigate }: NavigationProps) => {
         className={`fixed top-0 left-0 right-0 z-50 transition-all duration-500 ${
           isScrolled
             ? 'bg-background shadow-[0_1px_0_rgba(0,0,0,0.06)] py-3'
-            : 'bg-transparent py-5'
+            : // Solid on mobile: the hero photo reaches the top of the page
+              // there and shows through a transparent bar, cutting across
+              // the logo and theme toggle. Transparent on desktop, where
+              // the photo sits well below the bar.
+              'bg-background md:bg-transparent py-5'
         }`}
       >
         <div className="w-full px-5 sm:px-6 lg:px-[6vw] flex items-center justify-between">
