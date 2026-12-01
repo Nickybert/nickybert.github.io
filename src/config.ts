@@ -71,4 +71,5 @@ export const SOCIAL_LINKS = {
   twitter: "https://x.com/dikeanakwue",
   github: "https://github.com/Nickybert",
   orcid: "https://orcid.org/0000-0002-3053-7541",
+  scholar: "https://scholar.google.co.uk/citations?user=595bbdEAAAAJ&hl=en&oi=ao",
 };

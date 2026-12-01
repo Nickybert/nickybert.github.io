@@ -1,11 +1,13 @@
 import { Linkedin, Twitter, Github, GraduationCap, Mail, ArrowUp } from 'lucide-react';
 import { PERSONAL_INFO, SOCIAL_LINKS } from '../config';
+import GoogleScholarIcon from '../components/GoogleScholarIcon';
 
 const socialLinks = [
   { icon: Linkedin,      href: SOCIAL_LINKS.linkedin, label: 'LinkedIn' },
   { icon: Twitter,       href: SOCIAL_LINKS.twitter,  label: 'X (Twitter)' },
   { icon: Github,        href: SOCIAL_LINKS.github,   label: 'GitHub' },
   { icon: GraduationCap, href: SOCIAL_LINKS.orcid,    label: 'ORCID' },
+  { icon: GoogleScholarIcon, href: SOCIAL_LINKS.scholar, label: 'Google Scholar' },
 ];
 
 const Contact = () => (
