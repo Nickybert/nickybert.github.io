@@ -105,6 +105,8 @@ type GlobeFactory = (element: HTMLElement) => GlobeInstance;
 declare global {
   interface Window {
     Globe?: GlobeFactory;
+    // TEMPORARY diagnostic (Dec 2026); remove before merging.
+    __globeStatus?: string;
   }
 }
 
@@ -157,11 +159,21 @@ const SpinningGlobe = () => {
   const globeRef = useRef<GlobeInstance | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
+  // TEMPORARY diagnostic (Dec 2026): the globe falls back to the static
+  // image in the test browsers with no console access, so the component
+  // reports its own stage/failure here. Remove before merging.
+  const [status, setStatus] = useState('mounted');
+
+  useEffect(() => {
+    window.__globeStatus = status;
+  }, [status]);
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host || failed) return;
+    setStatus('effect-started');
     if (!hasWebGL()) {
+      setStatus('no-webgl');
       setFailed(true);
       return;
     }
@@ -196,11 +208,14 @@ const SpinningGlobe = () => {
 
     const init = async () => {
       try {
+        setStatus('loading-script');
         const Globe = await loadGlobeScript();
         if (cancelled || !hostRef.current) return;
+        setStatus('script-loaded');
 
         const globe = Globe(hostRef.current);
         globeRef.current = globe;
+        setStatus('globe-created');
 
         globe
           .width(host.clientWidth)
@@ -248,6 +263,7 @@ const SpinningGlobe = () => {
 
         // Country outlines. If the fetch fails, the globe still spins as
         // a plain sphere with the gold arcs — no fallback image needed.
+        setStatus('fetching-countries');
         try {
           const res = await fetch(COUNTRIES_URL);
           if (!res.ok) throw new Error(`Countries fetch: ${res.status}`);
@@ -260,7 +276,12 @@ const SpinningGlobe = () => {
           // Keep the un-outlined globe; nothing to show the user here.
         }
 
-        if (!cancelled) setReady(true);
+        if (!cancelled) {
+          setStatus(
+            `ready ${hostRef.current?.clientWidth ?? 0}x${hostRef.current?.clientHeight ?? 0}`,
+          );
+          setReady(true);
+        }
 
         // Re-colour the continents when the site theme toggles.
         observer = new MutationObserver(() => {
@@ -281,8 +302,13 @@ const SpinningGlobe = () => {
           }
         });
         resizeObserver.observe(host);
-      } catch {
-        if (!cancelled) setFailed(true);
+      } catch (err) {
+        if (!cancelled) {
+          setStatus(
+            `init-failed: ${err instanceof Error ? err.message : String(err)}`,
+          );
+          setFailed(true);
+        }
       }
     };
 
@@ -306,16 +332,20 @@ const SpinningGlobe = () => {
 
   if (failed) {
     return (
-      <img
-        src="/network-globe.jpg.png"
-        alt="Digital Network Concept"
-        className="w-full h-full object-contain rounded-2xl drop-shadow-2xl scale-[1.15] transition-transform duration-700 hover:scale-[1.18]"
-      />
+      <div className="relative w-full h-full" data-globe-status={status}>
+        <span className="sr-only">Globe status: {status}</span>
+        <img
+          src="/network-globe.jpg.png"
+          alt="Digital Network Concept"
+          className="w-full h-full object-contain rounded-2xl drop-shadow-2xl scale-[1.15] transition-transform duration-700 hover:scale-[1.18]"
+        />
+      </div>
     );
   }
 
   return (
-    <div className="relative w-full h-full">
+    <div className="relative w-full h-full" data-globe-status={status}>
+      <span className="sr-only">Globe status: {status}</span>
       {!ready && (
         <img
           src="/network-globe.jpg.png"
