@@ -12,7 +12,7 @@ interface BookEntry {
 const books: BookEntry[] = [
   {
     before:
-      'Anakwue N. (2025). Sharlene Swartz, Tarryn De Kock, and Catherine A. Odora Hoppers, eds. Transformative Leadership in African Contexts: Strategies for Social Change. Cape Town: HSRC Press, 2024.',
+      'Anakwue, N. (2025). Sharlene Swartz, Tarryn De Kock, and Catherine A. Odora Hoppers, eds. Transformative Leadership in African Contexts: Strategies for Social Change. Cape Town: HSRC Press, 2024.',
     venue: 'African Studies Review,',
     after: 'doi:10.1017/asr.2025.10062',
     link: 'https://www.cambridge.org/core/journals/african-studies-review/article/sharlene-swartz-tarryn-de-kock-and-catherine-a-odora-hoppers-eds-transformative-leadership-in-african-contexts-strategies-for-social-change-cape-town-south-africa-hsrc-press-2024-462-pp-index-4500-paper-isbn-9780796926616/DECE6334DCDDD2418AFC9FFB4CDD6588',
