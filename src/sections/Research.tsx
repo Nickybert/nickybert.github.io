@@ -142,7 +142,7 @@ const Research = () => {
               </h3>
             </div>
             <p className="text-[14px] text-muted-foreground leading-relaxed mb-6 max-w-2xl transition-colors duration-300">
-              Visual signposts from my doctoral work, with the network structures of #EndSARS (Nigeria) and #ThisFlag (Zimbabwe), and protest activity across Africa. Click a figure to enlarge it.
+              Visualisations from my doctoral work, with the network structures of #EndSARS (Nigeria) and #ThisFlag (Zimbabwe), and protest activity across Africa. Click a figure to enlarge it.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {FIGURES.map((fig, i) => (
