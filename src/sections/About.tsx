@@ -61,7 +61,7 @@ const About = () => {
           </div>
 
           <div className="animate-on-scroll delay-2 mt-6 flex flex-wrap gap-2">
-            {['#EndSARS', '#ThisFlag', 'Network Analysis', 'Connective Action', 'ERGM', 'Twitter', 'DyNAM'].map((tag) => (
+            {['#EndSARS', '#ThisFlag', 'Network Analysis', 'Connective Action', 'ERGM', 'Twitter/X', 'Tech Governance', 'AI Policy', 'DyNAM'].map((tag) => (
               <span key={tag} className="font-mono text-[0.6rem] tracking-[0.1em] uppercase px-2.5 py-1 rounded-full border border-border text-muted-foreground bg-card transition-colors duration-300">
                 {tag}
               </span>
