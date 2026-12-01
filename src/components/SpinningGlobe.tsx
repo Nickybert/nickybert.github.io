@@ -342,7 +342,13 @@ const SpinningGlobe = () => {
   }
 
   return (
-    <div className="relative w-full h-full">
+    // Square host, sized by the wrapper's width. Globe.gl sizes the
+    // sphere to the canvas height, so in the desktop About column — tall
+    // and narrow (40% wide, 65vh tall) — the sphere overflowed the
+    // narrow canvas and was cut off on the left and right. A square host
+    // makes the sphere fit the smaller dimension instead; max-h-full
+    // keeps it safe if the wrapper is ever wider than it is tall.
+    <div className="relative w-full aspect-square max-h-full">
       {!ready && (
         <img
           src="/network-globe.jpg.png"
