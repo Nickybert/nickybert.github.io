@@ -2,6 +2,7 @@ import { ArrowLeft } from 'lucide-react';
 import type { Route } from '../lib/router';
 import { formatPostDate, getPost } from '../lib/blog';
 import { renderMarkdown } from '../lib/markdown';
+import KofiButton from '../components/KofiButton';
 import ShareButtons from '../components/ShareButtons';
 
 interface BlogPostProps {
@@ -66,6 +67,9 @@ const BlogPost = ({ slug, navigate }: BlogPostProps) => {
             Share this post
           </p>
           <ShareButtons title={post.title} url={postUrl} />
+          <div className="mt-6">
+            <KofiButton />
+          </div>
           <button
             onClick={() => navigate({ view: 'blog' })}
             className="inline-flex items-center gap-2 text-muted-foreground hover:text-[#e0a35e] transition-colors mt-6"
