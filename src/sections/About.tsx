@@ -3,9 +3,15 @@ import SpinningGlobe from '../components/SpinningGlobe';
 const About = () => {
   return (
     <section id="about" className="relative w-full min-h-[80vh] section-light overflow-hidden z-20 py-[5vh] lg:py-[6vh] transition-colors duration-300 scroll-mt-24">
-      <div className="w-full max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-[6vw] flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-[4vw]">
+      <div className="w-full max-w-6xl mx-auto h-full px-4 sm:px-6 lg:px-6 flex flex-col lg:flex-row items-center justify-center gap-8 lg:gap-10">
 
-        <div className="animate-slide-left w-[65vw] sm:w-[48vw] lg:w-[40%] h-[40vh] lg:h-[65vh] shrink-0 flex items-center justify-center">
+        {/* Globe column is 62vh wide on desktop, not a percentage: the
+            globe's on-screen size is driven by its 65vh height (at the
+            chosen camera distance the sphere fills ~87% of the canvas
+            height), so the column must be about that wide or the sphere
+            is cut off left and right. The tighter side padding and gap
+            make room for it without widening the section itself. */}
+        <div className="animate-slide-left w-[65vw] sm:w-[48vw] lg:w-[62vh] h-[40vh] lg:h-[65vh] shrink-0 flex items-center justify-center">
           <SpinningGlobe />
         </div>
         

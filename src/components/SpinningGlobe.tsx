@@ -254,6 +254,10 @@ const SpinningGlobe = () => {
         globe.polygonAltitude(0.006).polygonsTransitionDuration(0);
 
         // Africa-centred: Lagos near the middle, London up top, Harare below.
+        // NB: the sphere's on-screen size is driven by the canvas height
+        // at this altitude (it fills ~87% of it), so the About column
+        // must be at least ~62vh wide on desktop — see About.tsx — or
+        // the sphere is cut off left and right.
         globe.pointOfView({ lat: 8, lng: 12, altitude: 1.85 }, 0);
 
         // globe.controls() is undefined until the library's own setup
