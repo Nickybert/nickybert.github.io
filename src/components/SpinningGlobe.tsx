@@ -91,6 +91,10 @@ type GlobeInstance = {
   polygonStrokeColor: (fn: () => string) => GlobeInstance;
   polygonsTransitionDuration: (ms: number) => GlobeInstance;
   enablePointerInteraction: (enable: boolean) => GlobeInstance;
+  // Empty string = no earth photo texture; the globe renders with just
+  // the material colour set in applyTheme.
+  globeImageUrl: (url: string) => GlobeInstance;
+  scene: () => { visible: boolean };
   globeMaterial: () => GlobeMaterial;
   pointOfView: (
     pov: { lat: number; lng: number; altitude: number },
@@ -103,7 +107,9 @@ type GlobeInstance = {
   _destructor: () => void;
 };
 
-type GlobeFactory = (element: HTMLElement) => GlobeInstance;
+type GlobeFactory = (options?: {
+  waitForGlobeReady?: boolean;
+}) => (element: HTMLElement) => GlobeInstance;
 
 declare global {
   interface Window {
@@ -216,13 +222,21 @@ const SpinningGlobe = () => {
         if (cancelled || !hostRef.current) return;
         setStatus('script-loaded');
 
-        const globe = Globe(hostRef.current);
+        // waitForGlobeReady: false is essential here. With the default
+        // (true) the globe stays hidden until its default earth-photo
+        // texture loads from unpkg — a request this site's security
+        // headers block (img-src 'self') — so the scene never becomes
+        // visible. Skipping the wait shows the globe immediately, and
+        // globeImageUrl('') stops the texture being requested at all:
+        // the globe renders with just the material colour below.
+        const globe = Globe({ waitForGlobeReady: false })(hostRef.current);
         globeRef.current = globe;
         setStatus('globe-created');
 
         globe
           .width(host.clientWidth)
           .height(host.clientHeight)
+          .globeImageUrl('')
           .backgroundColor('rgba(0,0,0,0)')
           .showAtmosphere(true)
           .atmosphereColor('#a9c0cd')
@@ -293,8 +307,12 @@ const SpinningGlobe = () => {
         }
 
         if (!cancelled) {
+          const canvases = hostRef.current?.querySelectorAll('canvas');
+          const canvasInfo = canvases?.length
+            ? `${canvases.length} canvas ${canvases[0].width}x${canvases[0].height}`
+            : '0 canvas';
           setStatus(
-            `ready ${hostRef.current?.clientWidth ?? 0}x${hostRef.current?.clientHeight ?? 0}`,
+            `ready ${hostRef.current?.clientWidth ?? 0}x${hostRef.current?.clientHeight ?? 0} sceneVisible=${globe.scene().visible} ${canvasInfo}`,
           );
           setReady(true);
         }
