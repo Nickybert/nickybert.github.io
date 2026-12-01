@@ -94,7 +94,6 @@ type GlobeInstance = {
   // Empty string = no earth photo texture; the globe renders with just
   // the material colour set in applyTheme.
   globeImageUrl: (url: string) => GlobeInstance;
-  scene: () => { visible: boolean };
   globeMaterial: () => GlobeMaterial;
   pointOfView: (
     pov: { lat: number; lng: number; altitude: number },
@@ -114,8 +113,6 @@ type GlobeFactory = (options?: {
 declare global {
   interface Window {
     Globe?: GlobeFactory;
-    // TEMPORARY diagnostic (Dec 2026); remove before merging.
-    __globeStatus?: string;
   }
 }
 
@@ -168,21 +165,11 @@ const SpinningGlobe = () => {
   const globeRef = useRef<GlobeInstance | null>(null);
   const [ready, setReady] = useState(false);
   const [failed, setFailed] = useState(false);
-  // TEMPORARY diagnostic (Dec 2026): the globe falls back to the static
-  // image in the test browsers with no console access, so the component
-  // reports its own stage/failure here. Remove before merging.
-  const [status, setStatus] = useState('mounted');
-
-  useEffect(() => {
-    window.__globeStatus = status;
-  }, [status]);
 
   useEffect(() => {
     const host = hostRef.current;
     if (!host || failed) return;
-    setStatus('effect-started');
     if (!hasWebGL()) {
-      setStatus('no-webgl');
       setFailed(true);
       return;
     }
@@ -217,10 +204,8 @@ const SpinningGlobe = () => {
 
     const init = async () => {
       try {
-        setStatus('loading-script');
         const Globe = await loadGlobeScript();
         if (cancelled || !hostRef.current) return;
-        setStatus('script-loaded');
 
         // waitForGlobeReady: false is essential here. With the default
         // (true) the globe stays hidden until its default earth-photo
@@ -231,7 +216,6 @@ const SpinningGlobe = () => {
         // the globe renders with just the material colour below.
         const globe = Globe({ waitForGlobeReady: false })(hostRef.current);
         globeRef.current = globe;
-        setStatus('globe-created');
 
         globe
           .width(host.clientWidth)
@@ -275,7 +259,6 @@ const SpinningGlobe = () => {
         // globe.controls() is undefined until the library's own setup
         // has run, so keep trying on animation frames instead of
         // assuming it exists straight after construction.
-        setStatus('waiting-controls');
         const configureControls = () => {
           if (cancelled) return;
           const controls = globe.controls();
@@ -287,13 +270,11 @@ const SpinningGlobe = () => {
           controls.autoRotateSpeed = 0.55;
           controls.enableZoom = false;
           controls.enablePan = false;
-          setStatus('controls-ready');
         };
         configureControls();
 
         // Country outlines. If the fetch fails, the globe still spins as
         // a plain sphere with the gold arcs — no fallback image needed.
-        setStatus('fetching-countries');
         try {
           const res = await fetch(COUNTRIES_URL);
           if (!res.ok) throw new Error(`Countries fetch: ${res.status}`);
@@ -306,16 +287,7 @@ const SpinningGlobe = () => {
           // Keep the un-outlined globe; nothing to show the user here.
         }
 
-        if (!cancelled) {
-          const canvases = hostRef.current?.querySelectorAll('canvas');
-          const canvasInfo = canvases?.length
-            ? `${canvases.length} canvas ${canvases[0].width}x${canvases[0].height}`
-            : '0 canvas';
-          setStatus(
-            `ready ${hostRef.current?.clientWidth ?? 0}x${hostRef.current?.clientHeight ?? 0} sceneVisible=${globe.scene().visible} ${canvasInfo}`,
-          );
-          setReady(true);
-        }
+        if (!cancelled) setReady(true);
 
         // Re-colour the continents when the site theme toggles.
         observer = new MutationObserver(() => {
@@ -336,13 +308,8 @@ const SpinningGlobe = () => {
           }
         });
         resizeObserver.observe(host);
-      } catch (err) {
-        if (!cancelled) {
-          setStatus(
-            `init-failed: ${err instanceof Error ? err.message : String(err)}`,
-          );
-          setFailed(true);
-        }
+      } catch {
+        if (!cancelled) setFailed(true);
       }
     };
 
@@ -366,20 +333,16 @@ const SpinningGlobe = () => {
 
   if (failed) {
     return (
-      <div className="relative w-full h-full" data-globe-status={status}>
-        <span className="sr-only">Globe status: {status}</span>
-        <img
-          src="/network-globe.jpg.png"
-          alt="Digital Network Concept"
-          className="w-full h-full object-contain rounded-2xl drop-shadow-2xl scale-[1.15] transition-transform duration-700 hover:scale-[1.18]"
-        />
-      </div>
+      <img
+        src="/network-globe.jpg.png"
+        alt="Digital Network Concept"
+        className="w-full h-full object-contain rounded-2xl drop-shadow-2xl scale-[1.15] transition-transform duration-700 hover:scale-[1.18]"
+      />
     );
   }
 
   return (
-    <div className="relative w-full h-full" data-globe-status={status}>
-      <span className="sr-only">Globe status: {status}</span>
+    <div className="relative w-full h-full">
       {!ready && (
         <img
           src="/network-globe.jpg.png"
