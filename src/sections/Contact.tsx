@@ -15,7 +15,7 @@ const Contact = () => (
     <div className="absolute -bottom-40 -right-40 w-72 h-72 rounded-full bg-[#e0a35e]/5 blur-3xl pointer-events-none" />
 
     <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
-      <div className="grid grid-cols-1 lg:grid-cols-[1fr_auto] items-center gap-10 lg:gap-16">
+      <div>
       <div className="max-w-6xl">
         {/* Label */}
         <div className="animate-on-scroll mb-4 flex items-center gap-2">
@@ -63,27 +63,6 @@ const Contact = () => (
           </div>
         </div>
       </div>
-
-        {/* Megaphone illustration */}
-        <figure className="animate-on-scroll delay-1 w-56 sm:w-72 lg:w-[380px] mx-auto lg:mx-0 shrink-0">
-          <img
-            src="/images/megaphone-man.png"
-            alt="3D illustration of a man speaking into a megaphone"
-            className="w-full h-auto"
-            loading="lazy"
-          />
-          <figcaption className="mt-2 text-center text-[11px] text-[#F4F6F8]/35">
-            Illustration by{' '}
-            <a
-              href="https://www.vecteezy.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline hover:text-[#e0a35e] transition-colors"
-            >
-              Vecteezy
-            </a>
-          </figcaption>
-        </figure>
       </div>
 
       {/* Footer */}
