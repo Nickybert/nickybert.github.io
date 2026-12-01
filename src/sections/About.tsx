@@ -39,7 +39,7 @@ const About = () => {
               I analyse large-scale social networks to understand how protest movements in Africa, 
               particularly in Nigeria and Zimbabwe, mobilise collective political identity through digital platforms. 
               My methods combine Exponential Random Graph Models, Dynamic Network Actor Models, 
-              with semi-structured qualitative interviews across five actor strata, and a 5-month fieldwork insights conducted in Nigeria. 
+              with semi-structured qualitative interviews across five actor strata, and 5-month fieldwork insights from Nigeria. 
               My theoretical contribution extends connective action theory through the lens of network architecture to a logic of collection (theorised by Gerbaudo, 2024), 
               showing how the structural shapes of digital conversation either concentrate or distribute political agency in social movements.
               Additionally, I am a member of the{' '}
