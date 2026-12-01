@@ -10,7 +10,7 @@ const Blog = ({ navigate }: BlogProps) => {
   return (
     <section
       id="blog"
-      className="relative w-full section-light pt-[9vh] lg:pt-[11vh] pb-[4vh] lg:pb-[5vh] z-40 transition-colors duration-300 scroll-mt-24"
+      className="relative w-full section-light pt-24 lg:pt-[11vh] pb-[4vh] lg:pb-[5vh] z-40 transition-colors duration-300 scroll-mt-24"
     >
       <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
         <div className="section-label">Blog</div>

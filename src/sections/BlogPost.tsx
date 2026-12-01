@@ -15,7 +15,7 @@ const BlogPost = ({ slug, navigate }: BlogPostProps) => {
 
   if (!post) {
     return (
-      <section className="relative w-full section-light pt-[9vh] lg:pt-[11vh] pb-[4vh] lg:pb-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
+      <section className="relative w-full section-light pt-24 lg:pt-[11vh] pb-[4vh] lg:pb-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
         <div className="w-full max-w-6xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
           <h2 className="text-[clamp(24px,2.6vw,36px)] font-semibold text-foreground mb-4">
             Post not found
@@ -37,7 +37,7 @@ const BlogPost = ({ slug, navigate }: BlogPostProps) => {
   const postUrl = `${window.location.origin}/blog/${post.slug}`;
 
   return (
-    <article className="relative w-full section-light pt-[9vh] lg:pt-[11vh] pb-[4vh] lg:pb-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
+    <article className="relative w-full section-light pt-24 lg:pt-[11vh] pb-[4vh] lg:pb-[5vh] z-40 transition-colors duration-300 scroll-mt-24">
       <div className="w-full max-w-3xl mx-auto px-4 sm:px-6 lg:px-[6vw]">
         <div className="font-mono text-[0.58rem] tracking-[0.12em] uppercase text-[#e0a35e] mb-3">
           {formatPostDate(post.date)}
