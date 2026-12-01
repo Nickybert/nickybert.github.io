@@ -38,11 +38,11 @@ const About = () => {
               As an ESRC-funded PhD candidate at Queen Mary University of London, 
               I analyse large-scale social networks to understand how protest movements in Africa, 
               particularly in Nigeria and Zimbabwe, mobilise collective political identity through digital platforms. 
-              My methods rigorously utilise Exponential Random Graph Models, Dynamic Network Actor Models, 
-              in-depth qualitative interviews across five actor strata, and original 5-month fieldwork insights conducted in Nigeria. 
+              My methods combine Exponential Random Graph Models, Dynamic Network Actor Models, 
+              with semi-structured qualitative interviews across five actor strata, and a 5-month fieldwork insights conducted in Nigeria. 
               My theoretical contribution extends connective action theory through the lens of network architecture to a logic of collection (theorised by Gerbaudo, 2024), 
               showing how the structural shapes of digital conversation either concentrate or distribute political agency in social movements.
-              I am also a member of the{' '}
+              Additionally, I am a member of the{' '}
               <a href="https://grand-statement.org/" target="_blank" rel="noopener noreferrer" className="text-link font-medium">
                 GRAND Consortium
               </a>
@@ -54,9 +54,9 @@ const About = () => {
               I’m a DreamVC LIVC Fellow, a former Venture Partner at Republic, 
               a Pitch Champion at the London Venture Crawl, 
               and the winner of Queen Mary’s 3-Minute Thesis competition at both faculty and university levels.
-              I am also published in top peer-reviewed journals and edited volumes from Routledge and Palgrave Macmillan, and have a paper under review at <em>Contention</em>.
+              I am published in peer-reviewed journals and edited volumes from Routledge and Palgrave Macmillan, and have a paper under review at <em>Contention</em>.
               I have also presented my research at and convened panels in digital politics at conferences and seminars at the LSE, QMUL, University of Basel, Oxford, AFPP Manchester, and the African Studies Association's Annual Meeting in the US, 
-              and have also peer-reviewed for five top-tier academic journals. 
+              and have peer-reviewed for five international journals. 
             </p>
           </div>
 
