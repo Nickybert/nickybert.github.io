@@ -175,8 +175,8 @@ const Research = () => {
               ))}
             </div>
             <p className="text-[13px] text-muted-foreground leading-relaxed mt-6 transition-colors duration-300">
-              All figures © Nicholas C. Anakwue, 2026. All rights reserved. To reuse a figure, please ask me first {' '}
-              <a href="mailto:n.anakwue@qmul.ac.uk" className="text-link">n.anakwue@qmul.ac.uk</a>.
+              All figures © Nicholas C. Anakwue, 2026. All rights reserved. To reuse a figure, please ask me first: {' '}
+              <a href="mailto:n.c.anakwue@qmul.ac.uk" className="text-link">n.anakwue@qmul.ac.uk</a>.
             </p>
           </div>
         </div>
