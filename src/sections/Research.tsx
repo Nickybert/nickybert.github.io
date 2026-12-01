@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { FileText, FlaskConical, BookOpen, Maximize2, X } from 'lucide-react';
 
-// Figures signposting the movements work (Work in Progress).
+// Figures signposting parts of my doctoral work (Work in Progress).
 // All figures © Nicholas C. Anakwue, 2026. All rights reserved.
 const FIGURES = [
   {
@@ -142,7 +142,7 @@ const Research = () => {
               </h3>
             </div>
             <p className="text-[14px] text-muted-foreground leading-relaxed mb-6 max-w-2xl transition-colors duration-300">
-              Visual signposts from the movements work — the network structures of #EndSARS and #ThisFlag, and protest activity across Africa. Click a figure to enlarge it.
+              Visual signposts from my doctoral work, with the network structures of #EndSARS (Nigeria) and #ThisFlag (Zimbabwe), and protest activity across Africa. Click a figure to enlarge it.
             </p>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
               {FIGURES.map((fig, i) => (
@@ -175,7 +175,7 @@ const Research = () => {
               ))}
             </div>
             <p className="text-[13px] text-muted-foreground leading-relaxed mt-6 transition-colors duration-300">
-              All figures © Nicholas C. Anakwue, 2026. All rights reserved. To reuse a figure, please ask first —{' '}
+              All figures © Nicholas C. Anakwue, 2026. All rights reserved. To reuse a figure, please ask me first {' '}
               <a href="mailto:n.anakwue@qmul.ac.uk" className="text-link">n.anakwue@qmul.ac.uk</a>.
             </p>
           </div>
