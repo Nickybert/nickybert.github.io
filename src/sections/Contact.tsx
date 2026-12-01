@@ -30,7 +30,7 @@ const Contact = () => (
 
         <div className="animate-on-scroll delay-1">
           <p className="text-base text-[#F4F6F8]/60 mb-6 leading-relaxed max-w-sm">
-            I am open to work, speaking invitations, and questions about my ongoing PhD research.
+            I am open to research collaborations, policy work, speaking invitations, and questions about my ongoing PhD research.
           </p>
 
           {/* Email CTA */}
