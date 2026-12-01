@@ -9,28 +9,24 @@ const FIGURES = [
     alt: 'Network graph of the #EndSARS movement, showing a decentralised structure with many interconnected clusters and no single centre',
     title: 'Network structure of #EndSARS',
     caption: '32,291 nodes · 46,281 edges. Decentralised and polycentric — no single centre holds the movement together.',
-    credit: '© Nicholas C. Anakwue, 2026',
   },
   {
     src: '/images/research/thisflag-network.png',
     alt: 'Network graph of the #ThisFlag movement, showing a dense central core with peripheral nodes around it',
     title: 'Network structure of #ThisFlag',
     caption: '2,137 nodes · 6,668 edges. A core–periphery broadcast structure, organised around a small central core.',
-    credit: '© Nicholas C. Anakwue, 2026',
   },
   {
     src: '/images/research/africa-protest-hotspots-map.png',
     alt: 'Map of Africa showing protest hotspots from 2005 to 2025, with the largest concentrations in North Africa, West Africa and East Africa',
     title: 'Protest hotspots across Africa',
     caption: '1 January 2005 – 23 October 2025. Author’s visualisation in R of ACLED data (accessed 23 October 2026).',
-    credit: '© Nicholas C. Anakwue, 2026',
   },
   {
     src: '/images/research/africa-protest-events-graph.png',
     alt: 'Stacked bar chart of protest events per month across Africa from 2005 to 2025, peaking in October 2020',
     title: 'Protest activity across Africa',
     caption: 'Events per month, 1 January 2005 – 23 October 2025. Author’s visualisation in R of ACLED data (accessed 23 October 2026). Peak month: October 2020 (1,630 events).',
-    credit: '© Nicholas C. Anakwue, 2026',
   },
 ];
 
@@ -174,9 +170,6 @@ const Research = () => {
                     <p className="text-[14px] text-muted-foreground leading-relaxed mt-1 transition-colors duration-300">
                       {fig.caption}
                     </p>
-                    <p className="font-mono text-[0.65rem] tracking-wide text-muted-foreground/80 mt-2">
-                      {fig.credit}
-                    </p>
                   </figcaption>
                 </figure>
               ))}
@@ -214,9 +207,6 @@ const Research = () => {
           />
           <p className="mt-4 max-w-xl text-center text-sm text-white/90 leading-relaxed" onClick={(e) => e.stopPropagation()}>
             Figure {selected + 1} — {FIGURES[selected].title}. {FIGURES[selected].caption}
-          </p>
-          <p className="mt-1 text-xs text-white/50" onClick={(e) => e.stopPropagation()}>
-            {FIGURES[selected].credit}
           </p>
         </div>
       )}
