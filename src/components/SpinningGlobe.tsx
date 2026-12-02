@@ -13,6 +13,11 @@ import { useEffect, useRef, useState } from 'react';
 
 const GLOBE_SCRIPT_URL =
   'https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js';
+// SHA-384 integrity hash of the pinned file above (computed 2 Dec 2026).
+// If unpkg ever served different bytes, the browser refuses the script
+// and the static globe image is shown instead.
+const GLOBE_SCRIPT_INTEGRITY =
+  'sha384-VDVnriDS91fff4Rp7stWuyYZN+SbW4AEytNtu5Sha0oGJhAfp1sb2+NzmDsN12Ty';
 const COUNTRIES_URL =
   'https://raw.githubusercontent.com/vasturiano/globe.gl/master/example/datasets/ne_110m_admin_0_countries.geojson';
 
@@ -128,6 +133,8 @@ function loadGlobeScript(): Promise<GlobeFactory> {
     globeScriptPromise = new Promise<GlobeFactory>((resolve, reject) => {
       const script = document.createElement('script');
       script.src = GLOBE_SCRIPT_URL;
+      script.integrity = GLOBE_SCRIPT_INTEGRITY;
+      script.crossOrigin = 'anonymous';
       script.async = true;
       script.onload = () => {
         if (window.Globe) resolve(window.Globe);

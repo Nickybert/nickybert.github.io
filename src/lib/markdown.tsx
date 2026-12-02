@@ -38,7 +38,14 @@ function renderInline(text: string, keyPrefix: string): ReactNode[] {
     const link = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (link) {
       const href = link[2];
-      const external = /^https?:\/\//.test(href);
+      // Only safe schemes become links. Anything else (notably
+      // javascript: and data:) renders as plain text, so a post can
+      // never smuggle in a script link.
+      const safeHref = /^(https?:\/\/|\/(?!\/)|#|mailto:)/i.test(href);
+      if (!safeHref) {
+        return <span key={key}>{link[1]}</span>;
+      }
+      const external = /^https?:\/\//i.test(href);
       return (
         <a
           key={key}
