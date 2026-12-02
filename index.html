@@ -4,8 +4,9 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <!-- Favicon: theme-aware SVG (black NA in light mode, white NA in dark mode), PNG fallback -->
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <!-- Favicon: separate light/dark SVGs (no inline styles, so the site CSP can't block them) -->
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" media="(prefers-color-scheme: light)" />
+    <link rel="icon" type="image/svg+xml" href="./favicon-dark.svg" media="(prefers-color-scheme: dark)" />
     <link rel="alternate icon" type="image/png" href="./favicon.png" />
 
     <!-- Google Fonts -->
