@@ -2,7 +2,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Hero from './sections/Hero';
 import About from './sections/About';
-import Education from './sections/Education';
 import Quote from './sections/Quote';
 import Research from './sections/Research';
 import Publications from './sections/Publications';
@@ -109,7 +108,6 @@ function App() {
         <div className={route.view === 'home' ? undefined : 'hidden'}>
           <Hero />
           <About />
-          <Education />
           <Quote />
           <Research />
           <Publications />
