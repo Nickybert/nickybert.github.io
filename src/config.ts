@@ -67,7 +67,7 @@ export const PERSONAL_INFO = {
 
 // SOCIAL LINKS
 export const SOCIAL_LINKS = {
-  linkedin: "https://www.linkedin.com/in/nicholas-anakwue/",
+  linkedin: "https://www.linkedin.com/in/nickanakwue/",
   twitter: "https://x.com/dikeanakwue",
   github: "https://github.com/Nickybert",
   orcid: "https://orcid.org/0000-0002-3053-7541",

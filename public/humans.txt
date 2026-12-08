@@ -6,6 +6,6 @@
   Site: https://nicholasanakwue.com
 
 /* SITE */
-  Last update: 2026-11-29
+  Last update: 2026-12-08
   Built with: React, Vite, TypeScript, Tailwind CSS
   Hosting: Netlify
