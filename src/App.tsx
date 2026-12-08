@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import Hero from './sections/Hero';
 import About from './sections/About';
+import Education from './sections/Education';
 import Quote from './sections/Quote';
 import Research from './sections/Research';
 import Publications from './sections/Publications';
@@ -32,30 +33,6 @@ function App() {
     setRoute(to);
   }, []);
 
-  // Keep the route in sync with back/forward navigation
-  useEffect(() => {
-    const onPopState = () => setRoute(routeFromHash());
-    window.addEventListener('popstate', onPopState);
-    return () => window.removeEventListener('popstate', onPopState);
-  }, []);
-
-  useEffect(() => {
-    // Scroll progress bar
-    const updateProgress = () => {
-      const scrollTop = window.scrollY;
-      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
-      if (progressRef.current) {
-        progressRef.current.style.width = `${pct}%`;
-      }
-    };
-    window.addEventListener('scroll', updateProgress, { passive: true });
-
-    return () => {
-      window.removeEventListener('scroll', updateProgress);
-    };
-  }, []);
-
   // Scroll to the right place when the route changes (skipped on first
   // render so a reloaded page keeps the browser's scroll position)
   useEffect(() => {
@@ -73,6 +50,23 @@ function App() {
       window.scrollTo({ top: 0 });
     }
   }, [route]);
+
+  useEffect(() => {
+    // Scroll progress bar
+    const updateProgress = () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = docHeight > 0 ? (scrollTop / docHeight) * 100 : 0;
+      if (progressRef.current) {
+        progressRef.current.style.width = `${pct}%`;
+      }
+    };
+    window.addEventListener('scroll', updateProgress, { passive: true });
+
+    return () => {
+      window.removeEventListener('scroll', updateProgress);
+    };
+  }, []);
 
   // Intersection Observer for scroll animations. Re-runs when the home view
   // appears, so sections still animate in after a visit to the blog.
@@ -115,6 +109,7 @@ function App() {
         <div className={route.view === 'home' ? undefined : 'hidden'}>
           <Hero />
           <About />
+          <Education />
           <Quote />
           <Research />
           <Publications />

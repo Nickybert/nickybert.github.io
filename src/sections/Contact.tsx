@@ -33,6 +33,10 @@ const Contact = () => (
             I am open to research collaborations, policy work, speaking invitations, and questions about my ongoing PhD research.
           </p>
 
+          <p className="text-base text-[#F4F6F8]/60 mb-6 leading-relaxed max-w-sm">
+            From January 2027, I am seeking part-time employed research and policy roles, for up to around nine hours a week alongside my thesis writing-up.
+          </p>
+
           {/* Email CTA */}
           <a
             href={`mailto:${PERSONAL_INFO.email}`}
@@ -81,6 +85,9 @@ const Contact = () => (
           <ArrowUp size={16} />
         </button>
       </footer>
+      <p className="mt-4 text-center font-mono text-[0.58rem] tracking-[0.1em] uppercase text-[#F4F6F8]/20">
+        Last updated: December 2026
+      </p>
     </div>
   </section>
 );
