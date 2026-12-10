@@ -3,17 +3,18 @@
 // A slowly auto-rotating 3D globe for the About section, in the style of
 // the globe on muhammettopal.com: Globe.gl (loaded from the unpkg CDN, so
 // no new npm dependency), country outlines, and gold arcs between the
-// three cities of Nick's PhD life — London, Lagos and Harare.
+// three cities of my PhD research — London, Lagos and Harare.
+// The globe is modified from: https://muhammettopal.com/
 //
-// If the CDN script, the country data, or WebGL is unavailable, the
-// original static network-globe image is shown instead, so the section
+// If the CDN script, the country data, or WebGL is fails or is unavailable, the
+// original static network-globe image is shown instead to avoid glitches persisting on the users page, so the section
 // never renders empty. Motion honours prefers-reduced-motion.
 
 import { useEffect, useRef, useState } from 'react';
 
 const GLOBE_SCRIPT_URL =
   'https://unpkg.com/globe.gl@2.45.0/dist/globe.gl.min.js';
-// SHA-384 integrity hash of the pinned file above (computed 2 Dec 2026).
+// SHA-384 integrity hash of the pinned file above.
 // If unpkg ever served different bytes, the browser refuses the script
 // and the static globe image is shown instead.
 const GLOBE_SCRIPT_INTEGRITY =
