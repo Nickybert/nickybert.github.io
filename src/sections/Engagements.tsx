@@ -48,10 +48,11 @@ const data = {
     'Improving student opportunity and engagement in PGR. Presentation at the Westminster Higher Education Forum Policy Conference, 15th April, 2024.',
   ],
   roles: [
-    'Research Assistant, Centre for Governance and Democracy, DPIR, QMUL (July 2025 – July 2026).',
-    'Member, Advisory Board, Generation Delta Project, University of Leeds, UK (May 2024 – Jan 2026).',
-    'Postgraduate Research Representation Assistant, Queen Mary Students\' Union (October 2023 – December 2024).',
-  ],
+    { text: 'Policy Fellow (Placement), Policy Connect (June – September 2026).', link: 'https://liss-dtp.ac.uk/placement_casestudy_nickanakwue/' },
+    { text: 'Research Assistant, Centre for Governance and Democracy, DPIR, QMUL (July 2025 – July 2026).' },
+    { text: 'Member, Advisory Board, Generation Delta Project, University of Leeds, UK (May 2024 – Jan 2026).' },
+    { text: 'Postgraduate Research Representation Assistant, Queen Mary Students\' Union (October 2023 – December 2024).' },
+  ] as { text: string; link?: string }[],
 };
 
 const tabLabels: { key: Tab; label: string }[] = [
@@ -149,12 +150,28 @@ const Engagements = () => {
                 ))}
 
               {activeTab === 'roles' &&
-                data.roles.map((role, i) => (
-                  <div key={i} className="card-base flex items-start gap-3">
-                    <span className="mt-1.5 w-2 h-2 rounded-full bg-[#e0a35e]/60 shrink-0" />
-                    <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">{role}</p>
-                  </div>
-                ))}
+                data.roles.map((role, i) =>
+                  role.link ? (
+                    <a
+                      key={i}
+                      href={role.link}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="card-base card-link group flex items-start justify-between gap-4"
+                    >
+                      <div className="flex items-start gap-3 flex-1">
+                        <span className="mt-1.5 w-2 h-2 rounded-full bg-[#e0a35e]/60 shrink-0" />
+                        <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">{role.text}</p>
+                      </div>
+                      <ExternalLink size={13} className="shrink-0 mt-1 text-foreground/20 group-hover:text-[#e0a35e] transition-colors duration-300" />
+                    </a>
+                  ) : (
+                    <div key={i} className="card-base flex items-start gap-3">
+                      <span className="mt-1.5 w-2 h-2 rounded-full bg-[#e0a35e]/60 shrink-0" />
+                      <p className="text-[14px] text-foreground/80 leading-relaxed transition-colors duration-300">{role.text}</p>
+                    </div>
+                  )
+                )}
             </div>
           </div>
 
@@ -203,8 +220,23 @@ const Engagements = () => {
                             </div>
                           )
                         )}
-                      {key !== 'publications' && key !== 'awards' &&
-                        (data[key] as string[]).map((item, i) => (
+                      {key === 'roles' &&
+                        data.roles.map((role, i) =>
+                          role.link ? (
+                            <a key={i} href={role.link} target="_blank" rel="noopener noreferrer"
+                              className="flex items-start gap-2 group">
+                              <ExternalLink size={12} className="mt-0.5 shrink-0 text-[#e0a35e]/60 group-hover:text-[#e0a35e]" />
+                              <p className="text-[13px] text-foreground/75 leading-relaxed transition-colors duration-300">{role.text}</p>
+                            </a>
+                          ) : (
+                            <div key={i} className="flex items-start gap-2">
+                              <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#e0a35e]/50 shrink-0" />
+                              <p className="text-[13px] text-foreground/75 leading-relaxed transition-colors duration-300">{role.text}</p>
+                            </div>
+                          )
+                        )}
+                      {key === 'talks' &&
+                        data.talks.map((item, i) => (
                           <div key={i} className="flex items-start gap-2">
                             <span className="mt-1.5 w-1.5 h-1.5 rounded-full bg-[#e0a35e]/50 shrink-0" />
                             <p className="text-[13px] text-foreground/75 leading-relaxed transition-colors duration-300">{item}</p>
