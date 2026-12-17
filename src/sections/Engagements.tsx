@@ -50,8 +50,8 @@ const data = {
   roles: [
     { text: 'Policy Fellow (Placement), Policy Connect (June – September 2026).', link: 'https://liss-dtp.ac.uk/placement_casestudy_nickanakwue/' },
     { text: 'Research Assistant, Centre for Governance and Democracy, DSPIR, QMUL (July 2025 – July 2026).' },
-    { text: 'Member, Advisory Board, Generation Delta Project, University of Leeds, UK (May 2024 – Jan 2026).' },
-    { text: 'Postgraduate Research Representation Assistant, Queen Mary Students\' Union (October 2023 – December 2024).' },
+    { text: 'Member, Advisory Board, Generation Delta Project, University of Leeds, UK (May 2024 – Jan 2026).', link: 'https://generationdelta.leeds.ac.uk/advisoryboard/' },
+    { text: 'Postgraduate Research Representation Assistant, Queen Mary Students\' Union (October 2023 – December 2024).', link: 'https://www.qmul.ac.uk/doctoralcollege/about-us/news-and-blogs/items/icebreaker-with-nicholas-anakwue-postgraduate-research-representation-assistant.html' },
   ] as { text: string; link?: string }[],
 };
 
